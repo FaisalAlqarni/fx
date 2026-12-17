@@ -58,7 +58,7 @@ visible to the person reading along.
 
 $fx:fx-humanize carries the full prose treatment, 26 patterns with examples.
 
-**Dispatching an fx review agent.** Call `spawn_agent` with `agent_type` set to the role's name, such as `fx-lens-security`. Always pass `agent_type`: without it the role is not applied, and the child runs as a copy of you.
+**Dispatching an fx review agent.** Call `spawn_agent` with `agent_type` set to the role's name, such as `fx-lens-security`, `task_name` and `fork_turns: "none"`. Always pass `agent_type`: without it the role is not applied, and the child runs as a copy of you. Start every subagent with a fresh context, not a fork.
 
 
 This repository has a `repo.md` describing its structure, patterns and local decisions. Read it before changing code here.

@@ -57,7 +57,7 @@ visible to the person reading along.
 
 fx-humanize carries the full prose treatment, 26 patterns with examples.
 
-**Dispatching an fx review agent.** Call the `subagent` tool with `agent` set to the agent's name without a plugin prefix, such as `fx-lens-security`.
+**Dispatching an fx review agent.** Call the `subagent` tool with `agent` set to the agent's name without a plugin prefix, such as `fx-lens-security`. Start every subagent with a fresh context, not a fork.
 
 
 This repository has a `repo.md` describing its structure, patterns and local decisions. Read it before changing code here.
