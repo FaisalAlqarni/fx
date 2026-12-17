@@ -1,5 +1,7 @@
 # The preamble carries a companion tools line
 
+Status: Superseded by 0067 (replaced: the default text, "Companion tools. Use each one this runtime has..."; the rest carried forward)
+
 ## Context
 
 Subagents read neither `CLAUDE.md` nor memory. The owner asked for the same thing ten times between Sep 21 and Sep 26: use repowise before reading files, run ponytail and caveman at full, run fx-humanize on prose. Each ask reached the session that heard it and no subagent.
