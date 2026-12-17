@@ -214,7 +214,28 @@ Freeze it. `travel_to` / `freeze_time`, with `travel_back` in an `after` hook
 or the block form. A test that computes an expectation from `Time.current`
 passes at 23:59:59 and fails at 00:00:00.
 
-## Background jobs
+## Where code goes when a model or controller outgrows it
+
+After ECC `rails-patterns` (v2.2.3, MIT). Follow the shapes the repo already
+has; these are the defaults when it has none.
+
+- **Form object.** A form that spans several models, or has fields that map to
+  no column, gets a form object instead of nested attributes or virtual
+  attributes on the wrong model. It quacks like a model to the view
+  (`form_with model: @form`).
+- **Query object.** A query reused across controllers or services, or too
+  complex for a scope, becomes a query object that takes a scope as input so it
+  composes. A scope past three chained conditions, or one that takes
+  parameters, is the usual sign.
+- **Components.** Where the repo uses ViewComponent, view logic with
+  conditional rendering, more than two arguments or reuse in more than three
+  places goes in a component, which is testable in isolation. A partial with
+  deep conditional logic becomes debt.
+- **Hotwire.** Turbo Frames for partial page updates, Turbo Streams for
+  server-driven updates, Stimulus for small client behaviour next to the
+  markup. Reach for a client framework only when interaction complexity
+  justifies it.
+
 
 The queue backend is a repo choice. What is universal:
 
