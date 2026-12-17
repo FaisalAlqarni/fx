@@ -234,8 +234,8 @@ working tree.
 ## 5. Wiring
 
 - **One line in `CLAUDE.md`** (and `AGENTS.md` if present) pointing at
-  `repo.md`. One line only: `repo.md` is loaded on demand (why: the last
-  section).
+  `repo.md`. One line only: `repo.md` is loaded on demand (why: "What setup
+  deliberately does not create").
 - For opencode, the fx block goes in `AGENTS.md`. **Never write to
   `~/.claude/CLAUDE.md`**: that is the user's file.
 
