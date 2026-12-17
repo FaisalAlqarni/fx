@@ -41,7 +41,10 @@ win over any value here.
   nested radii are the most common reason an interface feels off.
 - **Shadows for depth, borders for structure.** Where a border exists only to
   lift a surface, use layered transparent `box-shadow`. Keep borders for
-  dividers, separators, and selected or focus states.
+  dividers, separators, and selected or focus states, and on form inputs, whose
+  boundary needs 3:1 non-text contrast. `forced-colors` mode (Windows high
+  contrast) removes every `box-shadow`, so keep `border: 1px solid transparent`
+  under a shadow ring and that mode still draws an edge.
 - **Image outline:** `1px` at 10% opacity, pure black in light mode
   (`oklch(0 0 0 / 0.1)`), pure white in dark (`oklch(1 0 0 / 0.1)`). Never a
   tinted neutral: it picks up the surface and reads as dirt on the edge.
