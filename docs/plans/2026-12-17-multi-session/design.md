@@ -513,8 +513,10 @@ the standard tier, reviewer on the standard tier, matching
 ### What a worker session sees
 
 The preamble budget (3,700 characters for the bootstrap alone,
-`src/lib/preamble.test.ts`) does not grow. When `FX_ROLE` is set,
-`lib/preamble.js` appends one line, under 200 characters:
+`src/lib/preamble.test.ts`) does not grow. When `FX_ROLE` and `FX_RUN` are both set (a session
+`fx-session` started), `lib/preamble.js` appends one line, under 200
+characters. `FX_ROLE` alone, as a harness sets it for its own reviewers so
+fx's read-only and isolation guards apply, adds no line (lead, 2026-12-17):
 
 ```
 fx: you are the <role> session for task <NN> of <slug>. Wait for an "fx start" line, then read the brief it names. Report only with fx-session send.
@@ -585,7 +587,7 @@ the test lock and path handling. The fake Herdr CLI is a Node script with a
 | `src/lib/session-transport.ts` (new) | The interface above, terminal Herdr backend only |
 | `src/lib/session-dialogs.ts` (new) | Known startup dialogs: runtime, pane pattern, dialog name, fix text |
 | `src/scripts/fx-session.ts` (new) | `start`, `send`, `status`, `wait`, `test`, `collect`, `close`; `start --single-reviewer`, for the benchmark's variant B only and not in README |
-| `src/lib/preamble.ts` | The one role line when `FX_ROLE` is set |
+| `src/lib/preamble.ts` | The one role line when `FX_ROLE` and `FX_RUN` are set |
 | `src/hooks/*`, `src/plugins/*` | Read switches from `guard-config`; reviewer read-only and isolation keyed on `FX_ROLE`; `fx_state` ask or refuse on `.fx.json` and the `FX_CONFIG` file |
 | `src/lib/shell-rules.ts` | Rename the internal `FX_CONFIG` constant (fx's config-dir pattern), which clashes with the env var name the owner chose |
 | `skills/fx-implement/SKILL.md` | One line: when multi-session mode is on, read `references/multi-session.md`, every time |
@@ -805,8 +807,8 @@ Switching off is allowed; hiding it is not.
   receiver in its log, or the receiver `working`, nothing is re-sent.
 - Codex arguments: every Codex start carries
   `-c check_for_update_on_startup=false` and the sandbox network flag.
-- Preamble: the role line appears only with `FX_ROLE`, and the total stays
-  under budget.
+- Preamble: the role line appears only with both `FX_ROLE` and `FX_RUN`;
+  `FX_ROLE` alone adds nothing; the total stays under budget.
 
 ### Live rows (spend quota, run by hand)
 
