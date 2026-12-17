@@ -136,6 +136,11 @@ diff.
 
 ## Method
 
+If the repo's `repo.md` has a `## Threat model` section, read it first. Rank
+findings by it: what touches its sensitive data, untrusted inputs or tenant
+isolation comes first. Do not report a defect that matches one of its accepted
+risks. No `## Threat model` section: review exactly as below.
+
 Read the diff, then follow the request path: route → controller/action →
 authorization → params → query/render. Grep for the base controller, the
 policy, and the `before_action` chain rather than assuming they cover the new
