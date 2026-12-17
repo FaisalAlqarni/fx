@@ -193,6 +193,7 @@ for (const [label, file] of [['missing', path.join(root, 'nope.jsonl')], ['empty
     ['reviewer-a.jsonl', 'reviewer', 'Your operating rules are the task reviewer template at /x/reviewer-rules.md. Read it in full.'],
     ['reviewer-b.jsonl', 'reviewer', 'Your operating rules are the branch reviewer template at /x/reviewer-rules.md. Read it in full.'],
     ['reviewer-c.jsonl', 'reviewer', 'You are the broad whole-branch reviewer. Your standing instructions are in /x.'],
+    ['reviewer-d.jsonl', 'reviewer', 'You are the task reviewer for task 01 (Note store) of a small Node CLI notebook. Your full instructions are in this file.'],
     ['rereview-a.jsonl', 're-review', 'Your operating rules are the re-review template at /x/rereview-rules.md. Read it in full.'],
     ['rereview-b.jsonl', 're-review', 'You are the scoped re-reviewer for task 07, fix round 1. Your standing instructions are the prompt block.'],
     ['implementer-fixround.jsonl', 'implementer', 'You are the implementer for task 07 (Note store), fix round 1 of 5. A previous implementer built it.'],
@@ -204,7 +205,7 @@ for (const [label, file] of [['missing', path.join(root, 'nope.jsonl')], ['empty
     ]);
   }
   const r8 = JSON.parse(execFileSync(BIN, [ctl8, '--json'], { encoding: 'utf8' })); // ts-gate-ok: the test parses output it just produced
-  assert.strictEqual(r8.subagents.reviewer.count, 3, 'reviewer wrapper phrasings all classify as reviewer');
+  assert.strictEqual(r8.subagents.reviewer.count, 4, 'reviewer wrapper phrasings all classify as reviewer');
   assert.strictEqual(r8.subagents['re-review'].count, 2, 're-review wrapper phrasings all classify as re-review');
   assert.strictEqual(r8.subagents.implementer.count, 1, 'fix-round implementer phrasing classifies as implementer');
   assert.ok(!r8.subagents.other, 'none of the six wrapper phrasings falls into other');
