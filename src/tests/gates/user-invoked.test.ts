@@ -191,7 +191,8 @@ for (const name of ['fx-critique', 'fx-grill', 'fx-handoff', 'fx-pr', 'fx-retro'
 const pr = fs.readFileSync(path.join(root, 'skills', 'fx-pr', 'SKILL.md'), 'utf8');
 const prTemplate = fs.readFileSync(path.join(root, 'references', 'templates', 'pr-template.md'), 'utf8');
 assert.ok(pr.includes('references/templates/pr-template.md'), 'fx-pr names its template');
-for (const h of ['## What and why', '## Changes', '## Evidence', '## Merge danger']) assert.ok(prTemplate.includes(`\n${h}\n`), `the PR template has the ${h} section`);
+for (const h of ['## What and why', '## Changes', '## Evidence', '## Merge danger', '## Deferred minor findings']) assert.ok(prTemplate.includes(`\n${h}\n`), `the PR template has the ${h} section`);
+assert.ok(pr.includes('minor (deferred)'), 'fx-pr fills the deferred minor findings from the ledger');
 assert.ok(pr.includes('Never run `git push`'), 'fx-pr never pushes');
 assert.ok(prTemplate.includes('`Not run:`'), 'the PR template ends its evidence with a Not run: line');
 const retro = fs.readFileSync(path.join(root, 'skills', 'fx-retro', 'SKILL.md'), 'utf8').replace(/\s+/g, ' ');
