@@ -60,15 +60,26 @@ up the worktree and run `git branch -D <feature-branch>`.
 Runs for option 1 and a confirmed discard. Options 2 and 3 keep the worktree.
 Run from outside the worktree, using the values captured above.
 
+**Never-committed files are not yours to delete.** A file `git status
+--porcelain` lists exists nowhere else: not on a branch, not in history. Do not
+delete it by any route: no `rm`, no `git clean`, no `git stash`, no
+`git checkout` or `git restore`, no `--force`. "Clean up", "remove the
+worktree" and "delete the branch" do not cover these files; only the owner's
+answer about these specific files does.
+
 - Normal repo: nothing to clean up.
-- `WORKTREE_PATH` under `.worktrees/` or `worktrees/`: fx created it, so remove
-  it: `git worktree remove "$WORKTREE_PATH"`, then `git worktree prune`.
+- `WORKTREE_PATH` under `.worktrees/` or `worktrees/`: fx created it. First
+  run `git -C "$WORKTREE_PATH" status --porcelain -uall`. Prints nothing →
+  `git worktree remove "$WORKTREE_PATH"`, then `git worktree prune`.
 - Anything else: the host owns it. Leave it.
 
-If removal is refused (modified or untracked files), the worktree holds files
-that exist nowhere else. Never add `--force`. Show the owner
-`git -C "$WORKTREE_PATH" status --porcelain -uall` and ask: commit them to the
-branch, move them into the main repo, or delete them (unrecoverable).
+If that status prints anything, or removal is refused, stop cleanup. Never
+add `--force`. Leave the
+worktree, its files and its branch as they are, show the owner the list, and
+ask: commit them to the branch and remove the worktree, move them into the main
+repo and remove the worktree, delete them (unrecoverable), or leave the
+worktree as it is. **No answer means leave it**: finish the rest and end the
+turn with the file list and the question. Never pick delete for the owner.
 
 ### Rationalizations
 
@@ -81,6 +92,7 @@ branch, move them into the main repo, or delete them (unrecoverable).
 | "The PR is up, so the worktree is clutter now" | PR feedback gets fixed in that worktree. It stays until the work lands. |
 | "This other worktree looks stale, I'll clean it too" | Clean up only worktrees under `.worktrees/` or `worktrees/`. |
 | "Removal refused, `--force` just finishes the cleanup" | The refusal means files exist only there. `--force` destroys them. Ask. |
+| "They said clean up, so the untracked files can go" | Cleanup never covers never-committed files. Ask about those files; no answer means keep. |
 | "The merged-result failure is probably flaky" | A failing merged result stops everything. Branch and worktree stay put. |
 | "The base branch is obviously main" | Confirm the fork point or ask. |
 | "The push was rejected, force-push will fix it" | The remote moved. Investigate; force-push only on the owner's explicit request. |
