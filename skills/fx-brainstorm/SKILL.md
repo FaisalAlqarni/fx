@@ -121,8 +121,8 @@ Use the host's interactive question tool: `AskUserQuestion` in Claude Code
 (max 4 questions × 4 options; recommendation first, labeled "(Recommended)";
 `multiSelect` where choices aren't exclusive). No such tool (opencode) → fall
 back to numbered text with a recommendation on each. **Until you know why
-they want it, ask open questions with no example answers**: their words carry
-intent your options can't. Once you know why, put a decision with nameable
+they want it, ask open questions in plain text, with no example answers and
+not through the question tool**: their words carry intent your options can't. Once you know why, put a decision with nameable
 choices as multiple choice, each with what it trades off and your pick.
 
 Each round's answers reshape the tree: settled decisions push the frontier
