@@ -85,8 +85,8 @@ const ADDRESSING: Record<Harness, Addressing> = {
       + path.join(ROOT, 'skills') + '/<lane>/SKILL.md`, for example `'
       + path.join(ROOT, 'skills', 'fx-brainstorm', 'SKILL.md') + '`. The user types a lane as `$fx:fx-tdd`; you read its file',
     readRule: 'Reading that file is how a lane is invoked here: read all of it, and treat it as binding.',
-    dispatch: 'Call `spawn_agent` with `agent_type` set to the role\'s name, such as `fx-lens-security`, '
-            + '`task_name` and `fork_turns: "none"`. '
+    dispatch: 'Call `spawn_agent` with `task_name`, `fork_turns: "none"`, and `agent_type` set to the '
+            + 'role\'s name, such as `fx-lens-security`. '
             + 'Always pass `agent_type`: without it the role is not applied, and the child runs as a copy of you.',
   },
 };

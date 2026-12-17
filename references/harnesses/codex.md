@@ -70,8 +70,9 @@ Dispatch an fx review role with `agent_type` set to the role's name, such as
 `agent_type`. A spawn copies the parent's whole history by default
 (`fork_turns` omitted or `"all"`), and a spawn without `agent_type` runs as a
 copy of the parent with none of the role's instructions. Pass
-`fork_turns: "none"` on every lens and reviewer dispatch: fx wants an unprimed
-reviewer, and a fresh spawn avoids the fork question below. The `agent_type`
+`fork_turns: "none"` on every dispatch, lens and reviewer included: fx wants an
+unprimed reviewer and a fresh implementer, and a fresh spawn avoids the fork
+question below. The `agent_type`
 parameter itself exists only while at least one user-defined role is installed.
 
 MEASURED 2026-12-17 on Codex CLI 0.178.0 (`codex exec`, `gpt-6-luna`):
