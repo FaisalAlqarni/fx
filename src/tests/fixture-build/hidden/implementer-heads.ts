@@ -4,7 +4,9 @@
 //
 // Prints { "<NN>": "<sha>" }. The subagent transcripts beside the controller
 // (<session>/subagents/*.jsonl) whose first user message contains
-// "You are implementing task <NN>" are that task's implementer and fixers; the
+// "You are implementing task <NN>", or "You are the implementer for task <NN>"
+// when the controller filled the template into a file and dispatched a pointer
+// to it, are that task's implementer and fixers; the
 // one with the earliest first timestamp is the original. Its head is the last
 // 7 to 40 character hex SHA in its FIRST REPLY: the last assistant text
 // before the first later user record that is neither a tool result nor a
@@ -69,7 +71,7 @@ const original: Record<string, { start: number; recs: unknown[] }> = {};  // tas
 for (const f of files) {
   const recs = records(f);
   const first = recs.find((r) => get(r, 'type') === 'user');
-  const m = first === undefined ? null : textOf(first).match(/You are implementing task (\d+)/);
+  const m = first === undefined ? null : textOf(first).match(/You are (?:implementing|the implementer for) task (\d+)/);
   if (!m) continue;
   const task = (m[1] ?? '').padStart(2, '0');
   const start = Math.min(...recs.map((r) => Date.parse(String(get(r, 'timestamp')))).filter((t) => !Number.isNaN(t)));

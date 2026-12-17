@@ -70,7 +70,7 @@ const original = {};
 for (const f of files) {
   const recs = records(f);
   const first = recs.find((r) => get(r, "type") === "user");
-  const m = first === void 0 ? null : textOf(first).match(/You are implementing task (\d+)/);
+  const m = first === void 0 ? null : textOf(first).match(/You are (?:implementing|the implementer for) task (\d+)/);
   if (!m) continue;
   const task = (m[1] ?? "").padStart(2, "0");
   const start = Math.min(...recs.map((r) => Date.parse(String(get(r, "timestamp")))).filter((t) => !Number.isNaN(t)));
