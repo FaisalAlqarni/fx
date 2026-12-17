@@ -38,6 +38,15 @@ assert.ok(review.includes('`mode: branch`'), 'fx-review tells each lens its mode
 const a11y = read('agents/fx-lens-a11y.md');
 assert.ok(a11y.includes('A state change signalled only by animation'), 'a11y: animation is never the only signal');
 assert.ok(a11y.includes('| Mirror in RTL | Never mirror |'), 'a11y: the RTL icon table exists');
+for (const [needle, why] of [
+  ['2.4.11', 'a11y: focus hidden by sticky chrome'],
+  ['2.5.7', 'a11y: drag has a single-pointer alternative'],
+  ['user-scalable=no', 'a11y: zoom is never disabled'],
+  ['2.5.3', 'a11y: visible label is in the accessible name'],
+  ['Two flips on one icon', 'a11y: RTL double flip'],
+  ['composite icon', 'a11y: composite icons part by part'],
+  ['spinners', 'a11y: spinners and fades are exempt from the reduced-motion check'],
+] as const) assert.ok(a11y.includes(needle), why);
 
 const polish = read('references/stacks/web-polish.md');
 for (const phrase of ['scale(0.97)', 'Never `ease-in`', 'under 300 ms', 'transition: all',
