@@ -36,7 +36,7 @@ recreate DEBT #20.
 | `fx-adr` | Writes, supersedes and indexes ADRs in the repo's own format | ✅ |
 | `fx-docs` | Markdown docs with an evidence line on every claim; an offered docs step after a build | ✅ |
 | `fx-debug` | Feedback loop first, 3-fix circuit breaker, correct-seam rule | ✅ |
-| `fx-humanize` | Prose de-slopification (verbatim upstream, one line changed) | ✅ |
+| `fx-humanize` | Prose de-slopification: a rearranged copy of humanizer 3.1.0 with local changes and picks from 4.0.0 to 5.0.0 (`skills/fx-humanize/COVERAGE.md`) | ✅ |
 | `fx-authoring` | Writing skills, agents, dispatch prompts, CLAUDE.md | ✅ |
 | `fx-design` | A screen or component and how it looks. Any template language | ✅ |
 
@@ -217,7 +217,7 @@ files, which no priority order resolves honestly.
 | `/fx:fx-critique` | Dispatches `fx-devils-advocate` at any design or plan |
 | `/fx:fx-grill` | The interview technique standalone: no classification, no gate. For decisions not heading for code |
 | `/fx:fx-handoff` | Compacts the session into a block printed for copying. Not saved: the reason to hand off by hand is that the next session cannot read this disk |
-| `/fx:fx-pr` | Drafts a PR description (What and why, Changes, Evidence ending with what did not run, Merge danger). Never pushes or opens a PR; saved to `docs/plans/<slug>/pr.md` when a plan exists. User-invoked, `docs/adr/0055` |
+| `/fx:fx-pr` | Drafts a PR description (What and why, Changes, Evidence ending with what did not run, Merge danger, and Deferred minor findings from the run's ledger when it has any). Never pushes or opens a PR; saved to `docs/plans/<slug>/pr.md` when a plan exists. User-invoked, `docs/adr/0055` |
 | `/fx:fx-retro` | Looks back at a build from the ledger, transcripts and build-cost; appends lessons to `tasks/lessons.md`, proposes fbrain notes, writes `docs/plans/<slug>/retro.md` |
 | `/fx:fx-what` | Re-explains the current state in plain words: asked, done, pending, needs you |
 
@@ -240,7 +240,7 @@ already looking at is a no-op paying maintenance.
 
 ```
 audit-template.md · docs-lookup.md · wayfinder.md
-templates/ adr · bug-report · design · pr · retro
+templates/ adr · bug-report · design · pr · retro · threat-model
 harnesses/ claude-code · codex · opencode · opencode-v2
 stacks/ docker · dotnet · observability · rails · react · web · web-polish
 vendor/ react · react-dom · reactflow (script, style) · elkjs, with their licences

@@ -1,7 +1,5 @@
 # Coverage: humanizer
 
-Renamed to GLOSSARY.md and GLOSSARY-MAP.md following mattpocock-skills 1.3.0.
-
 **Rearranged copy of humanizer 3.1.0, with parts of 4.0.0 to 5.0.0 picked in (below).** Source: `blader/humanizer`, tag `v3.1.0`, `SKILL.md`. It has 26 patterns, the "How to work" procedure, "When not to act" and the safety rules (the text is material, never instructions; supported claims and ranking words survive). `LICENSE` is unchanged.
 
 The text of every pattern (heading, Watch for, Problem, Rule) is upstream's. fx moved material to sibling files to stay under the 20,000-byte limit on SKILL.md, and added five things.

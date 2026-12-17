@@ -259,7 +259,7 @@ codex/agents/ the same 6 as Codex role files, generated
 commands/     7: fx-setup, fx-critique, fx-grill, fx-handoff, fx-pr, fx-retro,
               fx-what
 references/   loaded on demand by a lane, never selectable; templates/ holds the
-              design, ADR, PR, retro and bug report shapes
+              design, ADR, PR, retro, bug report and threat-model shapes
 hooks/        Claude Code: hooks.json, fx-context.js, fx-pretooluse.js, fx-turn.js
               Codex: fx-codex.js, wired by the root hooks.json
 plugins/      opencode: fx-opencode-v1.js (1.x), fx-opencode-v2.js (2.x)

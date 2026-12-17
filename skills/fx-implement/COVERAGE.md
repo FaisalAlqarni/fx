@@ -116,6 +116,9 @@ A claim with no verdict is a build error.
 | `superpowers:finishing-a-development-branch` step 4 | S | `skills/fx-implement/references/completion.md`: three options, discard never offered, typed word `discard` |
 | `mattpocock:implement-spec` steps 4 to 6 and 9 | R | `skills/fx-implement/references/parallel.md`, read only when `isolated_test_execution: true`; per-task review kept, one merger, controller-only ledger, no `git stash` |
 | `mattpocock:implement-spec` steps 1 to 3, 7, 8 | D | The plan, the worktree and the final review are fx-implement's own |
+| `superpowers` 7.0.2 and 7.1.0, finishing (2026-12-17) | R | `skills/fx-implement/references/finishing.md`: a status check before `git worktree remove`; never-committed files are kept unless the owner answers about them; the worktree directory named at setup counts as fx's own |
+| `superpowers` 7.0.2 and 7.1.0, using-git-worktrees (2026-12-17) | R | `../../references/vocab/worktree-setup.md`: the ignore check tests the chosen directory; `START_HEAD` and the base-commit check for a native tool's worktree. Both snippets are run by gates (`worktree-setup.test`, `worktree-base.test`) |
+| `superpowers` 7.0.2, review-package (2026-12-17) | R | `skills/fx-implement/scripts/review-package`: BASE and HEAD must name commits; full commit messages |
 
 ## Summary
 
