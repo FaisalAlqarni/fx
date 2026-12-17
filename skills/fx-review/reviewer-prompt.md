@@ -136,6 +136,18 @@ Subagent (general-purpose):
     can confirm whether the deviation was intentional. **If you find issues
     with the plan itself rather than the implementation, say so.**
 
+    A new violation of a non-negotiable repository rule (CLAUDE.md, AGENTS.md,
+    an ADR) is Critical or Important even with no runtime failure; do not
+    soften a mandatory rule into advice.
+
+    A defect the diff did not introduce is not this change's finding. Verify
+    the baseline before calling it pre-existing, mention it only when it
+    explains the reviewed scope, and never ask this change to fix it.
+
+    An open question is not a hidden finding. Verify every function, file and
+    behavior it names before asking: a question mark or "might" does not
+    excuse an invented premise.
+
     ## Write your findings to a file, then summarise
 
     **Write the full findings to [FINDINGS_FILE] before your final message.**
