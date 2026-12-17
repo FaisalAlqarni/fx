@@ -68,7 +68,9 @@ worktree" and "delete the branch" do not cover these files; only the owner's
 answer about these specific files does.
 
 - Normal repo: nothing to clean up.
-- `WORKTREE_PATH` under `.worktrees/` or `worktrees/`: fx created it. First
+- `WORKTREE_PATH` under `.worktrees/`, `worktrees/` or the worktree directory
+  the user named at setup (`../../../references/vocab/worktree-setup.md`): fx created
+  it. First
   run `git -C "$WORKTREE_PATH" status --porcelain -uall`. Prints nothing →
   `git worktree remove "$WORKTREE_PATH"`, then `git worktree prune`.
 - Anything else: the host owns it. Leave it.
@@ -90,7 +92,7 @@ turn with the file list and the question. Never pick delete for the owner.
 | "They seem done, I'll offer to discard it" | The menu is complete as written. Discard happens only when the owner asks for it. |
 | "'Yeah, get rid of it' counts as confirmation" | Only the typed word `discard` authorizes deletion. |
 | "The PR is up, so the worktree is clutter now" | PR feedback gets fixed in that worktree. It stays until the work lands. |
-| "This other worktree looks stale, I'll clean it too" | Clean up only worktrees under `.worktrees/` or `worktrees/`. |
+| "This other worktree looks stale, I'll clean it too" | Clean up only this run's worktree, under `.worktrees/`, `worktrees/` or the directory the user named. |
 | "Removal refused, `--force` just finishes the cleanup" | The refusal means files exist only there. `--force` destroys them. Ask. |
 | "They said clean up, so the untracked files can go" | Cleanup never covers never-committed files. Ask about those files; no answer means keep. |
 | "The merged-result failure is probably flaky" | A failing merged result stops everything. Branch and worktree stay put. |
