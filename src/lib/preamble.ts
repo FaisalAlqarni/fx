@@ -124,9 +124,10 @@ function companions(cwd: string, lane: (name: string) => string): string | null 
         + 'this is the default companions line, and any override there is not applied.)';
     }
   }
-  return 'Companion tools. Use each one this runtime has, and skip silently any it lacks: '
-    + 'semble for codebase search before reading or grepping files, falling back to '
-    + 'repowise, or to any other code-search tool present, when semble is missing or comes up empty; the '
+  return 'Companion tools. Use each one this runtime has, and skip silently any it lacks. '
+    + 'When semble is present (its MCP search tool or the `semble` CLI), find code with semble first, '
+    + 'and use grep only to list every occurrence of an exact string or to filter command output; '
+    + 'when semble is missing or comes up empty, use repowise or any other code-search tool present. The '
     + 'ponytail skill at full; the caveman skill at full; '
     + `\`${lane('fx-humanize')}\` on prose written for people.` + unread;
 }

@@ -289,6 +289,8 @@ const INTRO = 'The single canonical preamble. Injected into every session **and 
       }
       const line = text.slice(text.indexOf('Companion tools.'));
       assert.ok(line.indexOf('semble') < line.indexOf('repowise'), `${harness}: semble comes first, repowise is the fallback`);
+      assert.match(line, /When semble is present[^.]*find code with semble first/, `${harness}: with semble present, finding code goes to semble first`);
+      assert.match(line, /grep only to list every occurrence of an exact string or to filter command output/, `${harness}: grep keeps only its two jobs`);
     }
   }
   fs.writeFileSync(path.join(dir, '.fx.json'), JSON.stringify({ companions: 'Use tool X.' }));
