@@ -56,10 +56,14 @@ state:
 **Verify it is git-ignored before creating anything:**
 
 ```bash
-git check-ignore -q .worktrees || git check-ignore -q worktrees
+git check-ignore -q "$LOCATION/"
 ```
 
-Not ignored → add it to `.gitignore` **first**. **An unignored worktree
+`$LOCATION` is the directory chosen above, not any other worktree directory:
+another ignored directory proves nothing about this one. Skip the check when
+`$LOCATION` is outside the repository (`git check-ignore` exits 128 there).
+
+Not ignored (exit 1) → add it to `.gitignore` **first**. **An unignored worktree
 directory commits the whole tree into the repo.**
 
 Then:
