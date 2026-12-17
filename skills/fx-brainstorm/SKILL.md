@@ -120,7 +120,8 @@ haven't heard yet.
 
 **Ask 2 to 4 related questions per round: one topic per round.** Not one at a
 time (loses the tree the moment an answer opens a new branch), not the whole
-frontier (scattergun). **A question whose answer depends on another question
+frontier (scattergun). The one exception is the first message's why question,
+when you ask one: it stands alone. **A question whose answer depends on another question
 still open in this round belongs to a later round, not this one.**
 
 Use the host's interactive question tool: `AskUserQuestion` in Claude Code

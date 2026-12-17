@@ -1,6 +1,6 @@
 # With semble present, code search goes to semble first
 
-Status: accepted, 2026-12-18
+Status: accepted, 2026-12-18; amended 2026-12-18 (context: where the live check's evidence is), before it merged.
 
 Supersedes: 0032 (the default text, "Companion tools. Use each one this runtime has, and skip silently any it lacks: semble for codebase search...")
 
@@ -8,7 +8,7 @@ Supersedes: 0032 (the default text, "Companion tools. Use each one this runtime 
 
 ADR 0032 put a companion tools line in every session and subagent, and it listed semble as one optional tool for code search. On 2026-12-18 the owner made a standing rule: find code with semble first, and keep grep for every occurrence of an exact string or for filtering command output.
 
-The new line was checked live with Sonnet, an isolated config home, the fx plugin and the prompt "Where in this repository does fx refuse a force push?". With the semble MCP server present, both runs searched with semble first. With semble absent, both runs fell back to grep without an error.
+The new line was checked live with Sonnet, an isolated config home, the fx plugin and the prompt "Where in this repository does fx refuse a force push?". With the semble MCP server present, both runs searched with semble first. With semble absent, both runs fell back to grep without an error. The four runs were made in the owner's 2026-12-18 session, two with semble and two without. Their transcripts are not committed, because they carry local paths, so this paragraph reports the check rather than citing committed evidence.
 
 ## Decision
 

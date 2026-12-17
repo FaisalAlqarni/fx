@@ -37,7 +37,7 @@ Tokens are the controller plus every subagent, as `scripts/build-cost` reports t
   - The controller dispatched implementers for tasks 02 to 06 by a pointer to a filled template ("You are the implementer for task NN"). The scorer only knew "You are implementing task NN".
   - The fixed scorer finds all six heads in that run's transcript. The build repo was already gone, so the run could not be re-scored.
   - Runs 2 and 3 on both sides scored with the fixed scorer.
-- **Two other fields for branch run 1 are affected by the same wording.** `build-cost` does not recognise "You are the task reviewer for task NN", so the per-role subagent counts in `branch-run1.json` are mislabelled. Totals are not affected.
+- **Branch run 1's per-role subagent counts are also affected by the dispatch wording.** `build-cost` did not recognise "You are the task reviewer for task NN" when that run was scored, so the per-role counts in `branch-run1.json` stay mislabelled. It recognises that phrasing since `d35b9fd7`; re-run on the kept transcript, the counts come out as 7 reviewers and 2 other, where the file says 1 and 8. Totals are not affected.
 - **The differences are within run-to-run spread on three runs a side:**
   - branch about 2% fewer tokens and 2 minutes slower at the median;
   - one more trap passed (18 against 17);
