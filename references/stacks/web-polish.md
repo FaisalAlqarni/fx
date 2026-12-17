@@ -13,7 +13,8 @@ win over any value here.
   switch). Keep motion for rare moments: first load, success, empty states.
 - **Easing.** `ease-out` for anything entering or responding to input. Never
   `ease-in` for UI: it delays the first movement, the moment the user watches.
-- **Duration.** UI transitions under 300 ms. Exits are shorter and softer than
+- **Duration.** UI transitions under 300 ms. Modals, drawers and sheets are
+  the exception, up to about 500 ms. Exits are shorter and softer than
   entrances.
 - **Name the properties.** Never `transition: all`; list what moves.
 - **Interruptible UI uses transitions**, not keyframes, so a reversal starts

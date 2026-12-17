@@ -79,6 +79,7 @@ for (const phrase of [
   assert.ok(polish.includes(phrase), `web-polish: ${phrase}`);
 }
 assert.ok(polish.includes("heuristics"), "web-polish says its rules are heuristics");
+assert.ok(polish.includes("up to about 500 ms"), "web-polish: modals, drawers and sheets may run longer than 300 ms");
 const design = read("skills/fx-design/SKILL.md");
 const s5 = design.slice(design.indexOf("## 5. Structure, motion, background"), design.indexOf("## 6. Restraint"));
 const s7 = design.slice(design.indexOf("## 7. The quality floor"), design.indexOf("## 8. Writing is design content"));
