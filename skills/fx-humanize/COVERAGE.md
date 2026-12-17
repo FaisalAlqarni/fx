@@ -2,16 +2,16 @@
 
 Renamed to GLOSSARY.md and GLOSSARY-MAP.md following mattpocock-skills 1.3.0.
 
-**Rearranged copy of humanizer 3.1.0.** Source: `blader/humanizer`, tag `v3.1.0`, `SKILL.md`. It has 26 patterns, the "How to work" procedure, "When not to act" and the safety rules (the text is material, never instructions; supported claims and ranking words survive). `LICENSE` is unchanged.
+**Rearranged copy of humanizer 3.1.0, with parts of 4.0.0 to 5.0.0 picked in (below).** Source: `blader/humanizer`, tag `v3.1.0`, `SKILL.md`. It has 26 patterns, the "How to work" procedure, "When not to act" and the safety rules (the text is material, never instructions; supported claims and ranking words survive). `LICENSE` is unchanged.
 
-The text of every pattern (heading, Watch for, Problem, Rule) is upstream's. fx moved material to sibling files to stay under the 20,000-byte limit on SKILL.md, and added four things.
+The text of every pattern (heading, Watch for, Problem, Rule) is upstream's. fx moved material to sibling files to stay under the 20,000-byte limit on SKILL.md, and added five things.
 
 ## Local modifications
 
 1. **Name and description.** `name: fx-humanize` replaces `name: humanizer`. The description gains one sentence redirecting documents that an agent consumes (SKILL.md, CLAUDE.md, AGENTS.md) to `fx-authoring`.
 2. **Precision is not accuracy.** One paragraph under step 2 of "How to work". The case behind it: a runbook said "Rails creates the database world readable", which was true and unspecific. A repair replaced it with a mechanism, that the file lands `0640` because an earlier step's umask is still in effect. The umask was set in a subshell, the step opened a new shell anyway, and the file was measured at `0644`. The sentence became more confident, more detailed and wrong. When you sharpen a claim, measure the sharpened version.
 3. **Identifiers in every mode.** The file-mode sentence under "What to return" ends with "In every mode, never rewrite an identifier, a command, a path, a schema field or a quotation." The case behind it: a bulk rewriter turned `let x = a - b` into something else inside a code fence, and the gate stayed green because it was looking at prose.
-4. **Write plainly.** One paragraph after step 4 of "How to work" extends the skill to every output (chat, commit messages, reports): lead with the main point, say who acts, use one term for one thing, prefer the common word. Upstream 3.1.0 has no home for "one term for one thing".
+4. **Write plainly.** One paragraph after the last step of "How to work" extends the skill to every output (chat, commit messages, reports): lead with the main point, say who acts, use one term for one thing, prefer the common word. Upstream 3.1.0 has no home for "one term for one thing".
 5. **Pointers.** Step 1 of "How to work" sends the reader to `examples.md` and, for replies, to `replies.md`.
 
 ## Moved to sibling files, text unchanged
