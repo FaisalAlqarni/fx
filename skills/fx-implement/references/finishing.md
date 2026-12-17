@@ -69,17 +69,15 @@ answer about these specific files does.
 
 - Normal repo: nothing to clean up.
 - `WORKTREE_PATH` under `.worktrees/`, `worktrees/` or the worktree directory
-  the user named at setup (`../../../references/vocab/worktree-setup.md`): fx created
-  it. First
-  run `git -C "$WORKTREE_PATH" status --porcelain -uall`. Prints nothing →
+  the user named at setup (`../../../references/vocab/worktree-setup.md`): fx
+  created it. First run `git -C "$WORKTREE_PATH" status --porcelain -uall`. Prints nothing →
   `git worktree remove "$WORKTREE_PATH"`, then `git worktree prune`.
 - Anything else: the host owns it. Leave it.
 
 If that status prints anything, or removal is refused, stop cleanup. Never
-add `--force`. Leave the
-worktree, its files and its branch as they are, show the owner the list, and
-ask: commit them to the branch and remove the worktree, move them into the main
-repo and remove the worktree, delete them (unrecoverable), or leave the
+add `--force`. Leave the worktree, its files and its branch as they are, show
+the owner the list, and ask: commit them to the branch and remove the worktree,
+move them into the main repo and remove the worktree, delete them (unrecoverable), or leave the
 worktree as it is. **No answer means leave it**: finish the rest and end the
 turn with the file list and the question. Never pick delete for the owner.
 
