@@ -96,6 +96,10 @@ Then delete `~/.codex/agents/fx-*.toml`.
 - A subagent dispatching its own subagent needs `[agents] max_depth = 2` in
   `$CODEX_HOME/config.toml` on models that use Codex's V1 subagent tools. A
   plugin cannot set that key.
+- fx tells Codex to dispatch with `task_name`, `fork_turns: "none"` and
+  `agent_type`. That was measured on Codex CLI 0.178.0 with the multi-agent V2
+  tools. Older versions and the V1 tools are unmeasured and may reject
+  `fork_turns` or `task_name`.
 
 ---
 
