@@ -236,6 +236,7 @@ has; these are the defaults when it has none.
   markup. Reach for a client framework only when interaction complexity
   justifies it.
 
+## Background jobs
 
 The queue backend is a repo choice. What is universal:
 
