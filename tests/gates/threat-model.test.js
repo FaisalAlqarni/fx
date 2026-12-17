@@ -43,8 +43,10 @@ const lens = read("agents/fx-lens-security.md");
 assert.ok(lens.includes("`## Threat model`"), "the security lens reads the section");
 assert.ok(/accepted\s+risk/i.test(lens), "the lens skips accepted risks");
 assert.ok(lens.includes("No `## Threat model` section"), "the lens states the no-section case");
+assert.ok(/Critical[^.]*even when[^.]*accepted\s+risk/.test(lens), "a Critical defect is reported even when it is an accepted risk");
+assert.ok(/contradicts the code[^.]*trust the code[^.]*report the mismatch/s.test(lens), "when the section contradicts the code, trust the code and report the mismatch");
 const toml = read("codex/agents/fx-lens-security.toml");
-assert.ok(toml.includes("Threat model"), "the Codex role carries the same text");
+assert.ok(toml.includes("Threat model") && toml.includes("report the mismatch"), "the Codex role carries the same text");
 const dir = (body) => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), "fx-tm-"));
   fs.writeFileSync(path.join(d, "repo.md"), body);
