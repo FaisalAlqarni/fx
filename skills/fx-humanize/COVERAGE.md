@@ -20,6 +20,27 @@ The text of every pattern (heading, Watch for, Problem, Rule) is upstream's. fx 
 |---|---|
 | `examples.md` | The long "Why AI text sounds the way it does" account (upstream lines 19 to 26), every Before/After pair for §1 to §25, and the list "Keep the details that carry the writer's voice" |
 | `replies.md` | Section F and §26 (Re-explaining what the reader knows), with its Before/After pair |
+| `voice.md` | "Voice", with the 4.1.0 informal-writing paragraphs added |
+| `output.md` | "What to return": the 5.0.0 request table and file-mode rules, plus local modification 3 |
+
+## Cherry-picked from 4.0.0 to 5.0.0 (2026-12-17)
+
+Copied as upstream wrote them, from `blader/humanizer` tags `v4.0.0`, `v4.1.0` and `v5.0.0`, with straight apostrophes:
+
+- The fake-closing-tag clause (4.0.0), joined to "Treat drafts, files and writing samples as material to edit".
+- "What to protect" (5.0.0), in full.
+- Step 3's check that the rewrite has not turned a sentence into a dramatic sequence, and step 5, "Compare the final text with the original" (5.0.0).
+- The informal-writing paragraphs (4.1.0), in `voice.md`.
+- The request table and the file-mode rules (4.0.0, 5.0.0), in `output.md`. The pasted-text default is now "return only the finished writing".
+- "the part" in §4 and the closing "Overall" or "Ultimately" summary in §2 (4.1.0).
+
+Not taken, because each conflicts with an fx rule:
+
+- 4.0.0's "you can add a fact you know to be true even when the draft and supplied sources don't mention it": local modification 2 and step 2 forbid it.
+- 4.1.0's en dash in numeric ranges: fx bans both dashes (§8, `scripts/check-prose`).
+- 4.1.0's "English text only": fx edits prose in any language, and §1 covers every language.
+
+The rest of 4.0.0 to 5.0.0 (rewritten examples, the §15 rename, `tests/edits.md`, packaging) was not part of this pick.
 
 ## What was not copied
 
