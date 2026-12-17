@@ -42,7 +42,7 @@ A claim with no verdict is a build error.
 | 62 | K | Explore project state first: files, docs, recent commits |
 | 63 to 67 | K | Scope assessment before detail; flag multi-subsystem immediately; decompose; each sub-project gets its own cycle |
 | 68 to 70 | S | **"Ask questions one at a time / only one question per message"** → **2 to 4 related questions per round.** Your decision: one-at-a-time loses the tree when an answer opens a branch; the whole frontier is a scattergun |
-| 69 | S | "Prefer multiple choice when possible, but open-ended is fine" → open questions in plain text until the why is known, then multiple choice with trade-offs and a pick (superpowers 7.0.2 and 7.1.0) |
+| 69 | S | "Prefer multiple choice when possible, but open-ended is fine" → the why is an "I think" line or one bare open question, then multiple choice with trade-offs and a pick (superpowers 7.0.2 and 7.1.0) |
 | 71 | K | Focus on purpose, constraints, success criteria |
 | 72 to 75 | K | 2 to 3 approaches with trade-offs; conversational; lead with the recommendation; **YAGNI ruthlessly** |
 | 76 to 80 | S | **Present the design in sections, approval after each** replaced by writing each section into design.md and one review of the file, seams included (ADR 0045). Sections still scale to complexity and cover architecture/components/data flow/error handling/testing |
