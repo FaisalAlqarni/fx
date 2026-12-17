@@ -56,6 +56,8 @@ for (const phrase of ['scale(0.97)', 'Never `ease-in`', 'under 300 ms', 'transit
 assert.ok(polish.includes('heuristics'), 'web-polish says its rules are heuristics');
 assert.ok(polish.includes('up to about 500 ms'), 'web-polish: modals, drawers and sheets may run longer than 300 ms');
 assert.ok(polish.includes('forced-colors'), 'web-polish: forced-colors keeps an edge under a shadow');
+const webRef = read('references/stacks/web.md');
+for (const phrase of ['100dvh', 'safe-area-inset', '16px']) assert.ok(webRef.includes(phrase), `web.md: ${phrase}`);
 
 const design = read('skills/fx-design/SKILL.md');
 const s5 = design.slice(design.indexOf('## 5. Structure, motion, background'), design.indexOf('## 6. Restraint'));

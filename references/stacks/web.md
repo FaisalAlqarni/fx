@@ -139,6 +139,14 @@ a rule about them. Check before applying them to a language you do not read.
   entire point of the product.
 - `autofocus` on desktop, on a single primary input, and not on mobile where it
   throws up the keyboard over the content.
+- **Full-height layouts use `100dvh`** for an app shell and `100svh` for a
+  hero. `100vh` on a phone is the height with the browser bar collapsed, so the
+  element overflows on load and a bottom-pinned button sits under the bar.
+- **Content near the edges respects the notch:** `viewport-fit=cover` in the
+  viewport meta plus `env(safe-area-inset-*)` padding.
+- **Inputs are at least 16px.** iOS Safari zooms the page into a smaller input
+  and does not zoom back out. Never fix that with `maximum-scale=1` or
+  `user-scalable=no`: disabling zoom is an accessibility failure.
 
 ## Theming
 
