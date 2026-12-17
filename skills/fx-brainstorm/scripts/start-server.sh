@@ -24,6 +24,14 @@
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
+# A value flag with no value would make `shift 2` a no-op and loop forever.
+require_flag_value() {
+  if [[ $# -lt 2 || -z "${2:-}" || "${2:-}" == --* ]]; then
+    echo "{\"error\": \"Missing value for $1\"}"
+    exit 1
+  fi
+}
+
 # Parse arguments
 PROJECT_DIR=""
 SLUG=""
@@ -35,22 +43,27 @@ IDLE_TIMEOUT_MINUTES=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --project-dir)
+      require_flag_value "$@"
       PROJECT_DIR="$2"
       shift 2
       ;;
     --slug)
+      require_flag_value "$@"
       SLUG="$2"
       shift 2
       ;;
     --host)
+      require_flag_value "$@"
       BIND_HOST="$2"
       shift 2
       ;;
     --url-host)
+      require_flag_value "$@"
       URL_HOST="$2"
       shift 2
       ;;
     --idle-timeout-minutes)
+      require_flag_value "$@"
       IDLE_TIMEOUT_MINUTES="$2"
       shift 2
       ;;
