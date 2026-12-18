@@ -14,7 +14,7 @@ The `conformance-nightly` workflow failed every night. All 60 runs on record, 20
 
 Three faults, found in order:
 
-1. **opencode 2.x is not on npm.** It ships as GitHub release tarballs (`anomalyco/opencode`, `opencode-linux-x64.tar.gz`). The `opencode-ai@2.0.18` install could never succeed. `v2.0.18` and `v2.1.4` exist as git tags but have no release assets (their download URLs answer 404). The oldest downloadable 2.x is `v2.2.0`.
+1. **opencode 2.x is not on npm.** It ships as release tarballs on opencode's GitHub repository (`opencode-linux-x64.tar.gz`). The `opencode-ai@2.0.18` install could never succeed. `v2.0.18` and `v2.1.4` exist as git tags but have no release assets (their download URLs answer 404). The oldest downloadable 2.x is `v2.2.0`.
 2. **The `opencode-ai@latest` entry was a false pass.** It installed 1.19.6, and `tests/conformance/run.sh:38` skips a harness whose major does not match, exiting 0: `SKIP opencode-v2: opencode 1.19.6 on PATH is not this harness's major`. `src/tests/gates/ci-pins.test.ts` encoded the wrong belief that "opencode-ai@latest installs 2.x".
 3. **Row 13 failed on every downloadable 2.x.** This was hidden behind faults 1 and 2.
    - Row 13 (`tests/conformance/rows/13-audit-lane-not-model-facing.sh`, the `opencode-v2` branch) required every skill rule on every agent to be one of fx's nine hidden lanes.
