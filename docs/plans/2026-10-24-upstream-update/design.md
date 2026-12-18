@@ -7,9 +7,9 @@
 
 ## Problem Statement
 
-fx absorbed superpowers 6.3.0, mattpocock-skills 1.2.3 and humanizer 2.11.2 on 2026-09-01 and has not looked at them since. Since then:
+fx absorbed superpowers 6.3.0, Matt Pocock's skills 1.2.3 and humanizer 2.11.2 on 2026-09-01 and has not looked at them since. Since then:
 - superpowers shipped 6.4.1, 6.4.2, 7.0.0 and 7.0.1;
-- mattpocock-skills shipped 1.3.0 and 1.3.1, and has more work on master;
+- Matt Pocock's skills shipped 1.3.0 and 1.3.1, and has more work on master;
 - humanizer shipped 2.11.3, 3.0.0 and 3.1.0.
 
 A line-by-line read of both sides (`research/compare-1` to `compare-6`) found four kinds of problem:
@@ -210,7 +210,7 @@ Prior art: `src/tests/gates/*.test.ts`, `src/lib/*.test.ts`, `tests/lane-trigger
   - it needs three patches: the final review back in the owner's session, relaying results that land in the wrong session, and fixing `build-cost`'s transcript source.
 
   The compaction problem it touched is fixed by the splits. Revisit when superpowers measures quality.
-- mattpocock's parallel `implement-spec`: fx keeps implementers one at a time; only a written procedure for isolated test databases is added.
+- Matt Pocock's parallel `implement-spec`: fx keeps implementers one at a time; only a written procedure for isolated test databases is added.
 - New harnesses (Muse, Antigravity, Qwen Code, Hermes) and `diagnosing-superpowers` itself; its transcript rules go into `/fx:fx-retro`.
 - A design doc for every brainstorm size beyond the 5 to 15 line bounded record.
 - The documentation lane, ADR lane and shared HTML design: their own project, `docs/plans/2026-10-24-docs-and-adr-lanes/`.
@@ -235,4 +235,4 @@ None. Every question below was settled with the owner on 2026-10-24.
 
 ## Further Notes
 
-Evidence lives in `research/`. It holds three version traces (superpowers, mattpocock-skills, humanizer) and six line-by-line comparisons, which cite file and line on both sides. Treat a cited line as a claim to re-open before editing; line numbers were taken at fx main dd99986 and upstream heads superpowers 2ce8aa1, mattpocock 5beb35b and humanizer 8c307f3.
+Evidence lives in `research/`. It holds three version traces (superpowers, Matt Pocock's skills, humanizer) and six line-by-line comparisons, which cite file and line on both sides. Treat a cited line as a claim to re-open before editing; line numbers were taken at fx main dd99986 and upstream heads superpowers 2ce8aa1, Matt Pocock's skills 5beb35b and humanizer 8c307f3.

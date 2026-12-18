@@ -1028,7 +1028,7 @@ Tasks 06, 08 and 09 depend on 05 and wait with it. Tasks 01, 04 and 07 do not,
 so the build continues.
 
 **Out-of-scope finding for the completion report.** This session's skill
-listing now shows the `ponytail` and `mattpocock-skills` plugins enabled:
+listing now shows the `ponytail` and Matt Pocock's skills plugins enabled:
 `diagnosing-bugs`, `tdd`, `code-review`, `codebase-design`, `grilling` and
 others, beside the fx lanes. That is the contest fx exists to end, live in the
 session running this build.

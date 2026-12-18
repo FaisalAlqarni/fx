@@ -8,9 +8,9 @@ Four external skills were reviewed for what fx could take from them. fx holds on
 
 External skills become content inside existing prompts, lenses and references. None becomes a lane.
 
-**akkie76/code-review-skills** gave four review items, added to the review prompt: a sweep for callers and variants of a changed function, a re-read of each fact a change relies on, test-constant drift, and doc drift.
+**code-review-skills** gave four review items, added to the review prompt: a sweep for callers and variants of a changed function, a re-read of each fact a change relies on, test-constant drift, and doc drift.
 
-**cloudflare/security-audit-skill** gave eight checks for `agents/fx-lens-security.md`, added to the security lens: search, filter, sort and export paths; import and export paths; soft delete and revoke; saved webhook URLs; tenant-blind log and analytics readers; "missing" versus "forbidden" responses; tokens not bound to audience or issuer; session fixation. Two of the eight apply to branch review only (second-order effects, restore and undelete paths). `fx-review` now passes each lens a `mode:` line, so the lens knows whether it reads a branch or a diff.
+**security-audit-skill** gave eight checks for `agents/fx-lens-security.md`, added to the security lens: search, filter, sort and export paths; import and export paths; soft delete and revoke; saved webhook URLs; tenant-blind log and analytics readers; "missing" versus "forbidden" responses; tokens not bound to audience or issuer; session fixation. Two of the eight apply to branch review only (second-order effects, restore and undelete paths). `fx-review` now passes each lens a `mode:` line, so the lens knows whether it reads a branch or a diff.
 
 **emil-design-eng (Emil Kowalski, MIT) and better-ui (Jakub Krehel, MIT)** gave `references/stacks/web-polish.md`, loaded from `fx-design` sections 5 and 7, and two checks for `agents/fx-lens-a11y.md`: animation as the only signal of a state change, and which icons to mirror in RTL. Neither source measured its values, so the reference says they are heuristics. Press scale is 0.97, chosen over the 0.96 one source used. The "card kit" tell in `fx-design` is narrowed so a layered shadow that separates surfaces no longer counts as it.
 

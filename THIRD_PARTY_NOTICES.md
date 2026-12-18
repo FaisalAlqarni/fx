@@ -4,13 +4,15 @@ fx's hooks take ideas from the projects below. No code was copied from any of th
 
 Licences and copyright lines were read from each project's own `LICENSE` file on 2026-10-22.
 
-| Project | URL | Licence | Copyright | What fx took |
-|---|---|---|---|---|
-| jev-guard | https://github.com/leepokai/jev-guard | MIT | Copyright (c) 2026 leepokai | The per-harness adapter layout. |
-| jev-kit | https://github.com/jonathanavis96/jev-kit | MIT | Copyright (c) 2026 Jonathan Avis | Plain-code rules that decide a shell command with no model. |
-| jev-belay | https://github.com/valentynkit/jev-belay | MIT | Copyright (c) 2026 Valentyn Kit | Evidence belts at Stop, and blocking a turn at most once. |
-| jev-engineering | https://github.com/eugeniughelbur/jev-engineering | MIT | Copyright (c) 2026 Eugeniu Ghelbur | Hard regex rules run before the allowlist. |
-| Edward | https://github.com/VeridicalTech/Edward | MIT | Copyright (c) 2026 Edward contributors | The stuck-loop thresholds. |
+Each project is on GitHub under its own name.
+
+| Project | Licence | Copyright | What fx took |
+|---|---|---|---|
+| jev-guard | MIT | Copyright (c) 2026, the jev-guard author (its `LICENSE` names a GitHub account) | The per-harness adapter layout. |
+| jev-kit | MIT | Copyright (c) 2026 Jonathan Avis | Plain-code rules that decide a shell command with no model. |
+| jev-belay | MIT | Copyright (c) 2026 Valentyn Kit | Evidence belts at Stop, and blocking a turn at most once. |
+| jev-engineering | MIT | Copyright (c) 2026 Eugeniu Ghelbur | Hard regex rules run before the allowlist. |
+| Edward | MIT | Copyright (c) 2026 Edward contributors | The stuck-loop thresholds. |
 
 ## Vendored bundles
 
@@ -29,4 +31,4 @@ The licence text sits beside the data file in `codex/`, not in `references/vendo
 
 | File | Source | Licence | Copyright | Licence file |
 |---|---|---|---|---|
-| `codex/fallback-model-info.json` | openai/codex `rust-v0.164.0`: the fallback `ModelInfo` from `codex-rs/models-manager/src/model_info.rs` (`model_info_from_slug`) and the text of `codex-rs/models-manager/prompt.md`. | Apache-2.0 | Copyright 2025 OpenAI | `codex/LICENSE` |
+| `codex/fallback-model-info.json` | Codex `rust-v0.164.0`: the fallback `ModelInfo` from `codex-rs/models-manager/src/model_info.rs` (`model_info_from_slug`) and the text of `codex-rs/models-manager/prompt.md`. | Apache-2.0 | Copyright 2025 OpenAI | `codex/LICENSE` |

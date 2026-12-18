@@ -140,7 +140,7 @@ audit, including the code those maps quote. Exclude `docs/plans/` from the set.
    `hooks` only and is silent on skills. The loader in `fr1-green3-debug.log`
    scans the default directory (69, 123: 13 skills) and then the 11 declared
    paths (163 to 173: 0 each, deduplicated). The same log runs that scan for an
-   installed cache plugin with declared skills: `mattpocock-skills`,
+   installed cache plugin with declared skills: Matt Pocock's skills,
    `skillsPaths=25` at 80, whose default scan loads 0 (`fr1-green2-debug.log:76`)
    because its `SKILL.md` files sit two levels down. So the default scan is not
    a `--plugin-dir` behaviour. The installed fx, `installed_plugins.json:201-209`,

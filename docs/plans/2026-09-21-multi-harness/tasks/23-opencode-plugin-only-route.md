@@ -34,7 +34,7 @@ comments explain that opencode silently ignores some named hook keys, and that
 `require()` of on-disk files fails inside opencode's compiled Bun binary
 (issues 418 and 421). The details are in
 `research/prior-art-multi-harness.md`, caveman sections 2 and 5. Read that
-plugin's source: clone github.com/JuliusBrussee/caveman into a `mktemp -d`,
+plugin's source: clone the caveman repository into a `mktemp -d`,
 and look at `src/plugins/opencode/plugin.js`. Copy its registration approach.
 The Bun `require()` finding is a strong candidate for PD1, because
 `plugins/fx.js` requires lib modules.

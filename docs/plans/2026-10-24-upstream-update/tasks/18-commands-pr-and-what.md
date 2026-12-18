@@ -23,7 +23,7 @@
 - Consumes: `references/finishing.md` (task 17).
 - Produces: `USER_INVOKED_LANES = ['fx-audit', 'fx-critique', 'fx-grill', 'fx-handoff', 'fx-pr', 'fx-setup', 'fx-what']`. Task 19 adds `fx-retro`.
 - Produces: the fx-pr output headings, exactly `## What and why`, `## Changes`, `## Evidence`, `## Merge danger`.
-- Upstream sources, read only: `<SCRATCH>/upstream/mattpocock-skills/skills/engineering/pr/SKILL.md` and `<SCRATCH>/upstream/mattpocock-skills/skills/productivity/wait-what/SKILL.md`; if gone, re-clone mattpocock-skills at `5beb35b` into `<SCRATCH>/upstream`.
+- Upstream sources, read only: `<SCRATCH>/upstream/matt-pocock-skills/skills/engineering/pr/SKILL.md` and `<SCRATCH>/upstream/matt-pocock-skills/skills/productivity/wait-what/SKILL.md`; if gone, re-clone Matt Pocock's skills at `5beb35b` into `<SCRATCH>/upstream`.
 
 **Seam:** `user-invoked.test.js` (frontmatter flags, the shared list, command body equals skill body) and `scripts/check-manifest` (every `commands/*.md` has its generated skill).
 

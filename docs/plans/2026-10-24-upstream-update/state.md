@@ -165,7 +165,7 @@ Task 17: minor (deferred): SKILL.md carries two adjacent "read status.md, every 
 Task 17: confirmed ⚠️ resolved: check-all ALL GREEN is the implementer's plan-mandated phase gate run; the exit gate reruns it fresh.
 Task 17: cost unavailable (no transcript recorded)
 Task 17: complete (commits cb878e0..4b26445, review clean)
-Tasks 18, 20: the implementer reported the upstream clones missing; the controller checked: they exist at <SCRATCH>/upstream/{superpowers 2ce8aa1, mattpocock-skills 5beb35b, humanizer 8c307f3}. No effect on 18 and 20 (fx-owned shapes). Later briefs name the exact clone paths.
+Tasks 18, 20: the implementer reported the upstream clones missing; the controller checked: they exist at <SCRATCH>/upstream/{superpowers 2ce8aa1, Matt Pocock's skills 5beb35b, humanizer 8c307f3}. No effect on 18 and 20 (fx-owned shapes). Later briefs name the exact clone paths.
 Task 18: concern: opencode-plugin.test.ts edited outside the listed files (it asserted exactly five user-invoked lanes); left to the review.
 Task 19: dispatched 82c927f 2026-10-25T00:01:26Z
 Task 18: minor (deferred): conformance row 14 comments at lines 8 and 37 still say "five commands", now seven
@@ -188,7 +188,7 @@ Ruling: tasks 22 and 23 batched into one implementer and one review (budget mode
 Task 22: dispatched 7acbb63 2026-10-25T00:14:19Z
 Task 23: dispatched 7acbb63 2026-10-25T00:14:19Z
 Task 21: minor (deferred): each criteria .md has an H1 above the three required `##` headings
-Task 21: minor (deferred): extra scenario-specific seventh tdd criterion overrides the user's explicit instruction and is not a mattpocock sign
+Task 21: minor (deferred): extra scenario-specific seventh tdd criterion overrides the user's explicit instruction and is not a Matt Pocock's skills sign
 Task 21: minor (deferred): 'tagged logs removed' criterion is unobservable when no logs were added; add an n/a clause
 Task 21: confirmed ⚠️ resolved: the exit gate reruns check-all fresh.
 Task 21: cost unavailable (no transcript recorded)

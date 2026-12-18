@@ -4,8 +4,8 @@ Research date: 2026-09-21. Local binary: `codex-cli 0.155.1`.
 
 ## Sources and method
 
-- Source: `github.com/openai/codex`, tag `rust-v0.155.1`, commit `be2951ea34f0d295ed0becf97079f92fa5f6950e`. This is the newest release tag. `origin/main` was at `6149914a0e59363b6777080b3e953b05d592dbac` on the research date, 513 commits ahead of the tag.
-- Every source link below is pinned to the tag. `SRC` means `https://github.com/openai/codex/blob/rust-v0.155.1/codex-rs/`.
+- Source: the Codex repository, tag `rust-v0.155.1`, commit `be2951ea34f0d295ed0becf97079f92fa5f6950e`. This is the newest release tag. `origin/main` was at `6149914a0e59363b6777080b3e953b05d592dbac` on the research date, 513 commits ahead of the tag.
+- Every source link below is pinned to the tag. `SRC` means the `codex-rs/` folder of the Codex repository at tag `rust-v0.155.1`.
 - Docs: `https://developers.openai.com/codex/hooks` now redirects with a 308 to `https://learn.chatgpt.com/docs/hooks`. `https://developers.openai.com/codex/subagents` redirects to `https://learn.chatgpt.com/docs/agent-configuration/subagents`. Both were read on 2026-09-21 and are unversioned.
 - No Codex session was started. The facts come from reading the Rust source and `codex --help`.
 - Where source and docs disagree, source wins, and the text says so.

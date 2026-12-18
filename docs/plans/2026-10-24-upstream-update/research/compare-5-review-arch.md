@@ -1,8 +1,8 @@
 # Compare 5: code review and architecture
 
-Area: superpowers `requesting-code-review` and `receiving-code-review` at v7.0.1 (base v6.3.0); mattpocock `code-review`, `codebase-design`, `improve-codebase-architecture` at master 5beb35b (base 1.2.3 = 30204e6); fx at main dd99986.
+Area: superpowers `requesting-code-review` and `receiving-code-review` at v7.0.1 (base v6.3.0); Matt Pocock's `code-review`, `codebase-design`, `improve-codebase-architecture` at master 5beb35b (base 1.2.3 = 30204e6); fx at main dd99986.
 
-Labels for mattpocock ideas: "1.3.x" = released in v1.3.0 or v1.3.1; "master" = commit 3da8c01, not in any tag.
+Labels for Matt Pocock's skills ideas: "1.3.x" = released in v1.3.0 or v1.3.1; "master" = commit 3da8c01, not in any tag.
 
 ## 1. Files read
 
@@ -18,18 +18,18 @@ Every file below was read in full unless marked partial.
 | superpowers `skills/executing-plans/SKILL.md` | partial, 259 to 274 | read for how the controller consumes the two new reviewer sections |
 | superpowers `skills/using-superpowers/references/claude-code-tools.md` | partial, 1 to 30 | read for the nested-controller decision's effect on review |
 | superpowers `RELEASE-NOTES.md` | line 127 | the stated reason for the vision-document change |
-| mattpocock `skills/engineering/code-review/SKILL.md` | 89 | 1.3.x: punctuation, quoted description, tracker wording; master: standards-file search, foreground sub-agents |
-| mattpocock `skills/engineering/code-review/agents/openai.yaml` | 3 | |
-| mattpocock `skills/engineering/codebase-design/SKILL.md` | 114 | 1.3.x: punctuation only |
-| mattpocock `skills/engineering/codebase-design/DEEPENING.md` | 37 | 1.3.x: punctuation only |
-| mattpocock `skills/engineering/codebase-design/DESIGN-IT-TWICE.md` | 44 | 1.3.x: punctuation; CONTEXT.md to GLOSSARY.md |
-| mattpocock `skills/engineering/codebase-design/agents/openai.yaml` | 3 | |
-| mattpocock `skills/engineering/improve-codebase-architecture/SKILL.md` | 71 | 1.3.x: GLOSSARY.md; "Call the Skill tool with" wording; punctuation |
-| mattpocock `skills/engineering/improve-codebase-architecture/HTML-REPORT.md` | 123 | 1.3.x: title "Architecture review for {{repo name}}"; punctuation |
-| mattpocock `skills/engineering/improve-codebase-architecture/agents/openai.yaml` | 5 | `allow_implicit_invocation: false` |
-| `git diff 30204e6 HEAD` over the three mattpocock skills | 467 | saved at `upstream/c5_mp.diff` |
+| Matt Pocock's `skills/engineering/code-review/SKILL.md` | 89 | 1.3.x: punctuation, quoted description, tracker wording; master: standards-file search, foreground sub-agents |
+| Matt Pocock's `skills/engineering/code-review/agents/openai.yaml` | 3 | |
+| Matt Pocock's `skills/engineering/codebase-design/SKILL.md` | 114 | 1.3.x: punctuation only |
+| Matt Pocock's `skills/engineering/codebase-design/DEEPENING.md` | 37 | 1.3.x: punctuation only |
+| Matt Pocock's `skills/engineering/codebase-design/DESIGN-IT-TWICE.md` | 44 | 1.3.x: punctuation; CONTEXT.md to GLOSSARY.md |
+| Matt Pocock's `skills/engineering/codebase-design/agents/openai.yaml` | 3 | |
+| Matt Pocock's `skills/engineering/improve-codebase-architecture/SKILL.md` | 71 | 1.3.x: GLOSSARY.md; "Call the Skill tool with" wording; punctuation |
+| Matt Pocock's `skills/engineering/improve-codebase-architecture/HTML-REPORT.md` | 123 | 1.3.x: title "Architecture review for {{repo name}}"; punctuation |
+| Matt Pocock's `skills/engineering/improve-codebase-architecture/agents/openai.yaml` | 5 | `allow_implicit_invocation: false` |
+| `git diff 30204e6 HEAD` over the three Matt Pocock's skills skills | 467 | saved at `upstream/c5_mp.diff` |
 | `git diff v6.3.0 HEAD` over the two superpowers skills | 2 files, +19/-2 | |
-| `superpowers-since-6.3.0.md`, `mattpocock-skills-since-1.2.3.md` | relevant lines | |
+| `superpowers-since-6.3.0.md`, `matt-pocock-skills-since-1.2.3.md` | relevant lines | |
 
 ### fx
 
@@ -87,7 +87,7 @@ Size: S = a few lines in one or two files; M = several files or a gate test; L =
 | V3 | SKILL.md:203 to 205: reply in the GitHub comment thread via `gh api`. | `receiving-review.md:152 to 156`: replying "sends content outward"; only on an explicit request; thread not top-level. | **fx better** | Owner rule: nothing leaves the machine unless he starts it. | None. | |
 | V4 | Receiving review is its own skill; requesting-code-review only says "push back if reviewer is wrong". | `fx-review/SKILL.md:257 to 298` (about 2.3 KB) restates most of `receiving-review.md` after pointing at it. | **upstream better structure** | fx-review is at 16,736 of 20,000 bytes. R1, R2, C1 to C3 and N1 all want lines in it. The restatement is the cheapest place to recover room, and two copies drift. | Cut §7 to: the pointer to `receiving-review.md`; "Fix Critical immediately. Fix Important before proceeding. Record Minor where the final branch review will see it"; the four "Never" rules. Delete the six-step list, order, YAGNI, push-back and forbidden-phrase paragraphs (all in the reference, which §7 already says to read first). Frees about 1.5 KB. | S |
 
-### 2.3 mattpocock `code-review`
+### 2.3 Matt Pocock's `code-review`
 
 | # | Upstream says | fx says | Verdict | Why it matters | Proposed change | Size |
 |---|---|---|---|---|---|---|
@@ -100,7 +100,7 @@ Size: S = a few lines in one or two files; M = several files or a gate test; L =
 | C7 | SKILL.md:11: Standards always runs. | `fx-review/SKILL.md:81 to 82`: Standards only above about 3 files or 150 lines. | **fx better** (cost) | | None. | |
 | C8 | SKILL.md:13, 29 (1.3.x): tracker resolved through the setup skill's tracker doc; user told to run setup. | `fx-review/SKILL.md:140 to 141`: point at `/fx:fx-setup`. | **equivalent** | | None. | |
 
-### 2.4 mattpocock `codebase-design` (SKILL.md, DEEPENING.md, DESIGN-IT-TWICE.md)
+### 2.4 Matt Pocock's `codebase-design` (SKILL.md, DEEPENING.md, DESIGN-IT-TWICE.md)
 
 Only punctuation and the GLOSSARY rename changed since 1.2.3 (1.3.x). Content comparison against `references/vocab/codebase-design.md`:
 
@@ -113,7 +113,7 @@ Only punctuation and the GLOSSARY rename changed since 1.2.3 (1.3.x). Content co
 | D5 | DESIGN-IT-TWICE.md:1 to 44 (1.3.x: GLOSSARY.md). | `codebase-design.md:235 to 302`, same content; says `CONTEXT.md` (line 278). | **equivalent**, rename pending | Owner decided the rename. | Rename at line 278 (see A4). | S |
 | D6 | DEEPENING.md:27 to 37: seam discipline, replace don't layer. | `codebase-design.md:214 to 233` and again `fx-architecture/SKILL.md:172 to 183`. | **equivalent** | The fx-architecture copy duplicates the reference it already loads. | Optional: delete `fx-architecture/SKILL.md:172 to 183` and point at the reference. Saves 0.8 KB; not needed for size. | S |
 
-### 2.5 mattpocock `improve-codebase-architecture` (SKILL.md, HTML-REPORT.md)
+### 2.5 Matt Pocock's `improve-codebase-architecture` (SKILL.md, HTML-REPORT.md)
 
 | # | Upstream says | fx says | Verdict | Why it matters | Proposed change | Size |
 |---|---|---|---|---|---|---|
@@ -136,7 +136,7 @@ Only punctuation and the GLOSSARY rename changed since 1.2.3 (1.3.x). Content co
 
 | # | Upstream says | fx says | Verdict | Why it matters | Proposed change | Size |
 |---|---|---|---|---|---|---|
-| L1 | Nothing: upstream has one reviewer (superpowers) or two axes (mattpocock). | Five trigger-gated lenses (`agents/fx-lens-*.md`), per-task tripwires (ADR 0029), limited branch pass (ADR 0044), measured narrowing of the pipeline lens (ADR 0014). | **fx better** | Domain checks upstream reviewers do not know to make (tenant scope, RTL, Sidekiq commit races, unbounded enqueue). | None. | |
+| L1 | Nothing: upstream has one reviewer (superpowers) or two axes (Matt Pocock). | Five trigger-gated lenses (`agents/fx-lens-*.md`), per-task tripwires (ADR 0029), limited branch pass (ADR 0044), measured narrowing of the pipeline lens (ADR 0014). | **fx better** | Domain checks upstream reviewers do not know to make (tenant scope, RTL, Sidekiq commit races, unbounded enqueue). | None. | |
 | L2 | n/a | `fx-devils-advocate.md:34` "The target is the document" and `:40` "If it would not change the design or the plan, it is not a finding": both predate code mode (102 to 149). | **fx internal inconsistency** | In code mode a literal reading drops every code-only finding. | Line 34: "The target is the artifact: the document or the diff." Line 40: "If it would not change the design, the plan or the code, it is not a finding." | S |
 | L3 | code-reviewer.md:33 to 41 (R1) | Devil's advocate code mode (114 to 149) is unprimed and already judges the whole quality lens. | **equivalent** | It does not need R1; it has no spec scope to hide behind. | None. | |
 

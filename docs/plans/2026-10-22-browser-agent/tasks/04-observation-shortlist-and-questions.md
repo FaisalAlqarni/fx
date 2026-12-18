@@ -69,7 +69,7 @@
 - `observe` twice on `form.html` with no change: same `fingerprint`, same id for `Create account`. After a test-only `evaluate` sets Name to `x`: `fingerprint` differs and the Name candidate's `value` is `x`. After a test-only `window.scrollBy(0, 200)` on `many.html`: `fingerprint` unchanged, `scrollY` larger.
 - `observe` on `many.html` (400 buttons built by inline script): `candidates.length` is 300 and `omitted` is 100.
 - `parseObservation({ url: 1 })` returns `null`.
-- `THIRD_PARTY_NOTICES.md` still holds sub-project 2's entries and now also contains `jev-ultrafast`, `https://github.com/browser-use/jev-ultrafast`, `MIT` and the copyright line from upstream's `LICENSE`. If upstream's `LICENSE` cannot be fetched, the entry reads `MIT (copyright line not retrieved on <date>)`, sub-project 2's fallback, and the commit message says so.
+- `THIRD_PARTY_NOTICES.md` still holds sub-project 2's entries and now also contains `jev-ultrafast`, its GitHub URL, `MIT` and the copyright line from upstream's `LICENSE`. If upstream's `LICENSE` cannot be fetched, the entry reads `MIT (copyright line not retrieved on <date>)`, sub-project 2's fallback, and the commit message says so.
 
 **Risks:** the ranking is lexical and English-leaning; the spike's recall numbers are the bar it was accepted on, and the widening in task 05 covers misses. Labels may hold page-controlled text; they are data in the request, never code. If sub-project 2 caps state strings below 2,000 characters, the real-request test fails: lower the browse cap to match and record a ruling.
 

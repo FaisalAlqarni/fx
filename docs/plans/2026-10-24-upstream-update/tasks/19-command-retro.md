@@ -25,7 +25,7 @@
 - Consumes: `USER_INVOKED_LANES` as task 18 left it; the completion report in `references/completion.md` (tasks 03 and 17).
 - Produces: `USER_INVOKED_LANES = ['fx-audit', 'fx-critique', 'fx-grill', 'fx-handoff', 'fx-pr', 'fx-retro', 'fx-setup', 'fx-what']`.
 - Produces: the lesson entry format above, verbatim; the `retro.md` path `docs/plans/<slug>/retro.md`.
-- Upstream sources, read only: `<SCRATCH>/upstream/mattpocock-skills/skills/engineering/retro/SKILL.md` and `<SCRATCH>/upstream/superpowers/skills/diagnosing-superpowers/`; if gone, re-clone at mattpocock-skills `5beb35b` and superpowers `2ce8aa1` into `<SCRATCH>/upstream`.
+- Upstream sources, read only: `<SCRATCH>/upstream/matt-pocock-skills/skills/engineering/retro/SKILL.md` and `<SCRATCH>/upstream/superpowers/skills/diagnosing-superpowers/`; if gone, re-clone at Matt Pocock's skills `5beb35b` and superpowers `2ce8aa1` into `<SCRATCH>/upstream`.
 
 **Seam:** `user-invoked.test.js` and `scripts/check-manifest`.
 

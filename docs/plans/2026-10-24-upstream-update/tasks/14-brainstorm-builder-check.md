@@ -20,7 +20,7 @@ Expected fx-brainstorm SKILL.md size: about 18,800 bytes. If it measures 19,500 
 - Modify: `src/tests/gates/brainstorm-confidence.test.ts`, built `tests/gates/brainstorm-confidence.test.js`
 
 **Interfaces:**
-- Upstream source: `<SCRATCH>/upstream/superpowers/skills/brainstorming/builder-check-prompt.md`; if the path is gone, `git clone https://github.com/obra/superpowers <SCRATCH>/upstream/superpowers` and check out `2ce8aa1`. Read only.
+- Upstream source: `<SCRATCH>/upstream/superpowers/skills/brainstorming/builder-check-prompt.md`; if the path is gone, a git clone of superpowers into `<SCRATCH>/upstream/superpowers` and check out `2ce8aa1`. Read only.
 
 **Seam:** `brainstorm-confidence.test.js`, which reads the checklists and the template.
 

@@ -3,10 +3,10 @@
 Sources:
 - `superpowers:test-driven-development` @ 6.3.0: claims 1 to 101
   (+ its `writing-good-tests.md` sidecar, read in full)
-- `mattpocock:tdd` @ 1.2.3: claims 102 to 128 (+ `tests.md`, `mocking.md`)
+- Matt Pocock's `tdd` @ 1.2.3: claims 102 to 128 (+ `tests.md`, `mocking.md`)
 - `soe:test-driven-development` (your fork): claims 129 to 195
 
-Claim 107 reads `CONTEXT.md`; fx reads `GLOSSARY.md`, renamed following mattpocock-skills 1.3.0.
+Claim 107 reads `CONTEXT.md`; fx reads `GLOSSARY.md`, renamed following Matt Pocock's skills 1.3.0.
 
 Verdicts: **K** kept inline · **R** kept in `../../references/vocab/good-tests.md` ·
 **C** kept in `../../references/vocab/codebase-design.md` · **S** superseded ·
@@ -67,7 +67,7 @@ Verdicts: **K** kept inline · **R** kept in `../../references/vocab/good-tests.
 | Warning signs (11 items) | R |
 | TypeScript examples | S → rewritten in Ruby; the stack profile carries per-stack idioms |
 
-## mattpocock:tdd (102 to 128)
+## Matt Pocock's `tdd` (102 to 128)
 
 | Claims | Verdict | Note |
 |---|---|---|
@@ -84,7 +84,7 @@ Verdicts: **K** kept inline · **R** kept in `../../references/vocab/good-tests.
 | 122 to 123 | K | Tautological anti-pattern, all three examples, and the independent-source-of-truth rule |
 | 124 to 125 | K | Horizontal slicing; vertical slices; tracer bullets responding to the last cycle |
 | 126 to 127 | K | Red before green, no speculation; one seam, one test, one implementation per cycle |
-| 128 | S | **"Refactoring is not part of the loop"** → refactor kept, **bounded to code this task wrote**. Wider restructuring goes to `fx-review`/`fx-architecture`. mattpocock is arguing against module-scale refactors creeping in, which the bound prevents |
+| 128 | S | **"Refactoring is not part of the loop"** → refactor kept, **bounded to code this task wrote**. Wider restructuring goes to `fx-review`/`fx-architecture`. Matt Pocock is arguing against module-scale refactors creeping in, which the bound prevents |
 
 ## soe:test-driven-development (129 to 195)
 

@@ -4,11 +4,11 @@ Sources:
 - `superpowers:systematic-debugging` @ 6.3.0: claims 1 to 145
   (+ sidecars `root-cause-tracing.md`, `defense-in-depth.md`,
   `condition-based-waiting.md`)
-- `mattpocock:diagnosing-bugs` @ 1.2.3: claims 146 to 240
+- Matt Pocock's `diagnosing-bugs` @ 1.2.3: claims 146 to 240
   (+ `scripts/hitl-loop.template.sh`)
 - `soe:systematic-debugging` (your fork): claims 241 to 389
 
-Claim 150 reads `CONTEXT.md`; fx reads `GLOSSARY.md`, renamed following mattpocock-skills 1.3.0.
+Claim 150 reads `CONTEXT.md`; fx reads `GLOSSARY.md`, renamed following Matt Pocock's skills 1.3.0.
 
 Verdicts: **K** kept inline · **R** kept in a reference · **C** copy verbatim ·
 **S** superseded · **D** dropped.
@@ -20,7 +20,7 @@ A claim with no verdict is a build error.
 
 | Claims | Verdict | Note |
 |---|---|---|
-| 1 to 2 | S | Frontmatter rewritten; triggers merged with mattpocock's ("debug this", "diagnose", "it throws", "it's slow", "flaky") |
+| 1 to 2 | S | Frontmatter rewritten; triggers merged with Matt Pocock's ("debug this", "diagnose", "it throws", "it's slow", "flaky") |
 | 3 to 5 | K | Root cause before fixes; symptom fixes are failure; letter-vs-spirit |
 | 6 to 7 | K | **The Iron Law**; no fixes before Phase 1 is complete |
 | 8 to 13 | K | All 6 "when to use" |
@@ -36,7 +36,7 @@ A claim with no verdict is a build error.
 | 47 to 52 | K/R | Trace data flow when deep in the stack; the 4-step quick version; **"fix at source, not at symptom"** |
 | 48 | R | Pointer to the full backward-tracing technique → `../../references/vocab/root-cause-tracing.md` |
 | 53 to 64 | K | Phase 2 Pattern Analysis entire: find working examples, **read the reference COMPLETELY, don't skim**, identify differences ("don't assume that can't matter"), understand dependencies. **Folded into Phase 3 as hypothesis-generation**, since that is what it feeds |
-| 65 to 68 | S | **"Form a SINGLE hypothesis"** → **3 to 5 ranked hypotheses.** mattpocock's reason wins: single-hypothesis generation anchors on the first plausible idea. Superpowers' "state it clearly, write it down, be specific" is kept as the falsifiability requirement |
+| 65 to 68 | S | **"Form a SINGLE hypothesis"** → **3 to 5 ranked hypotheses.** Matt Pocock's reason wins: single-hypothesis generation anchors on the first plausible idea. Superpowers' "state it clearly, write it down, be specific" is kept as the falsifiability requirement |
 | 69 to 71 | K | **Test minimally: smallest possible change, one variable at a time, don't fix multiple things at once.** This is about *testing*, not generating, so it composes with 3 to 5 ranked candidates rather than conflicting |
 | 72 to 74 | K | Verify before continuing; new hypothesis on failure; **DON'T add more fixes on top** |
 | 75 to 78 | K | When you don't know: say so, don't pretend, ask, research |
@@ -65,7 +65,7 @@ skill's own development artifacts, mentioned nowhere in it.
 `root-cause-tracing.md`; the script itself is bash+glob over a JS test runner
 and doesn't fit rspec/dotnet.
 
-## mattpocock:diagnosing-bugs (146 to 240)
+## Matt Pocock's `diagnosing-bugs` (146 to 240)
 
 | Claims | Verdict | Note |
 |---|---|---|
@@ -108,25 +108,25 @@ and doesn't fit rspec/dotnet.
 
 ## The merge: two sources, one loop
 
-They disagree on where to start, and mattpocock is right.
+They disagree on where to start, and Matt Pocock is right.
 
 **superpowers** opens with *"read errors, reproduce, check recent changes,
-gather evidence"*: good inputs, but no forcing function. **mattpocock** opens
+gather evidence"*: good inputs, but no forcing function. **Matt Pocock** opens
 with *"build a feedback loop; this is the skill, everything else is
 mechanical"* and gives ten concrete ways to build one plus a four-point
 completion test.
 
-The merged Phase 1 keeps mattpocock's forcing function and folds superpowers'
+The merged Phase 1 keeps Matt Pocock's forcing function and folds superpowers'
 inputs into it: **you read the error, check what changed, and use both to build
 the red-capable command.**
 
 They also disagree on hypotheses: **one** (superpowers) vs **3 to 5 ranked**
-(mattpocock). That one resolves cleanly because they're talking about different
+(Matt Pocock). That one resolves cleanly because they're talking about different
 things: **generate 3 to 5** (or you anchor on the first plausible idea), then
 **test one at a time, minimally, one variable** (or you can't isolate what
 worked).
 
-What superpowers contributes that mattpocock has no equivalent for: **the Iron
+What superpowers contributes that Matt Pocock has no equivalent for: **the Iron
 Law**, **the 3-fix circuit breaker** (the single most valuable rule here: it
 converts flailing into an architectural conversation), the **11 red flags**, the
 **5 user signals**, and the **8 rationalizations**.

@@ -1299,7 +1299,7 @@ User decisions, 2026-09-21:
         D3 and D4: the user rules these a **blocker**. "The main point of this
             whole session is to make fx work in codex also." Recording them as
             GAPs is rejected. Next step: research the Codex docs, and how
-            dietrichgebert/ponytail and JuliusBrussee/caveman support several
+            ponytail and caveman support several
             harnesses, then amend the design and plan with new tasks.
 
 Task 12: fix round 1 landed in e98c27e. The implementer corrected its own first

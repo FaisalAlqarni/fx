@@ -1,6 +1,6 @@
-# blader/humanizer: releases after v2.11.2
+# humanizer: releases after v2.11.2
 
-Source: git clone of github.com/blader/humanizer, HEAD 8c307f3 (2026-10-16). Read with git only; no script from the clone was run.
+Source: git clone of humanizer, HEAD 8c307f3 (2026-10-16). Read with git only; no script from the clone was run.
 
 ## How versions are marked
 

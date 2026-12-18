@@ -1,6 +1,6 @@
 # Compare 3: implementation orchestration (upstream vs fx)
 
-Scope: superpowers v7.0.1 (`2ce8aa1`) build skills, mattpocock-skills master `5beb35b` (`implement`, `implement-spec`, `handoff`), against fx `main` at `dd99986` (`skills/fx-implement/` and its references, scripts, ADRs). Read-only. Line numbers are `file:line` on the version named.
+Scope: superpowers v7.0.1 (`2ce8aa1`) build skills, Matt Pocock's skills master `5beb35b` (`implement`, `implement-spec`, `handoff`), against fx `main` at `dd99986` (`skills/fx-implement/` and its references, scripts, ADRs). Read-only. Line numbers are `file:line` on the version named.
 
 ## 1. Files read
 
@@ -34,7 +34,7 @@ Upstream (superpowers, current head unless noted):
 | RELEASE-NOTES.md lines 15 to 35, 130 to 145 (the size cut and the nested controller entries) | 36 | |
 | `git diff v6.3.0 HEAD` for every path above | | |
 
-Upstream (mattpocock-skills master 5beb35b; base 1.2.3 = 30204e6):
+Upstream (Matt Pocock's skills master 5beb35b; base 1.2.3 = 30204e6):
 
 | File | Lines | Release label |
 |---|---:|---|
@@ -167,7 +167,7 @@ Verdicts: **fx gap**, **upstream better**, **fx better**, **equivalent**, **n/a*
 
 **F34. Verify before the menu.** Upstream step 1 runs the suite. fx's exit gate runs `test_all`, every CI command and classifies failures (SKILL.md:817 to 852). Verdict: **fx better**.
 
-### 2.8 mattpocock: implement, implement-spec, handoff
+### 2.8 Matt Pocock's skills: implement, implement-spec, handoff
 
 **F35. implement** (Skill-tool wording and ticket fetch: on master, not yet released). Upstream: call `tdd` at pre-agreed seams, typecheck and single test files often, full suite once, `code-review`, commit (implement/SKILL.md:7 to 17); the doc's "It's working if" asks for "an actual `tdd` Skill tool call in the trace" (docs/engineering/implement.md:84). fx: implementer step 1 invokes fx-tdd (implementer-prompt.md:37 to 39), `test_one`/`test_scope`/`test_all` once (49 to 55), and build-cost counts real fx-tdd calls per task (`fx-tdd k/i`, ADR 0040). Verdict: **fx better**. One gap: there is no typecheck step; `.fx.json` has no `typecheck` command, so a TypeScript repo's implementers never typecheck between test runs. Change (low priority): optional `typecheck` key in `.fx.json`; implementer runs it with `test_one`. **S.**
 

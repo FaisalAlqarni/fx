@@ -1,11 +1,11 @@
 # Coverage: fx-architecture
 
-Sources (all `mattpocock-skills` @ 1.2.3):
+Sources (all Matt Pocock's skills @ 1.2.3):
 - `improve-codebase-architecture`: SKILL.md + `HTML-REPORT.md`
 - `codebase-design`: SKILL.md + `DEEPENING.md` + `DESIGN-IT-TWICE.md`
 - `domain-modeling`: covered in `fx-brainstorm/COVERAGE.md`
 
-Renamed to GLOSSARY.md and GLOSSARY-MAP.md following mattpocock-skills 1.3.0.
+Renamed to GLOSSARY.md and GLOSSARY-MAP.md following Matt Pocock's skills 1.3.0.
 
 Verdicts: **K** kept inline · **R** kept in a reference · **H** kept in
 `HTML-REPORT.md` · **S** superseded · **X** dropped.
