@@ -137,6 +137,23 @@ function runCompanion(): void {
     }
   }
 
+  const NATIVE_CONTROLS = 'button, a, input, select, textarea';
+  const isNativeControl = (el: Element) => el.matches(NATIVE_CONTROLS);
+
+  function syncAriaPressed(el: HTMLElement): void {
+    if (!isNativeControl(el) || el.tagName === 'BUTTON' || el.hasAttribute('aria-pressed')) {
+      el.setAttribute('aria-pressed', String(el.classList.contains('selected')));
+    }
+  }
+
+  // Non-native [data-choice] elements become focusable buttons.
+  document.querySelectorAll<HTMLElement>('[data-choice]').forEach((el) => {
+    if (isNativeControl(el)) return;
+    if (!el.hasAttribute('role')) el.setAttribute('role', 'button');
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+    if (!el.hasAttribute('aria-pressed')) syncAriaPressed(el);
+  });
+
   // Capture clicks on choice elements
   document.addEventListener('click', (e) => {
     if (!(e.target instanceof Element)) return;
@@ -149,7 +166,19 @@ function runCompanion(): void {
       choice: target.dataset.choice,
       id: target.id || null
     });
+  });
 
+  // Activate non-native [data-choice] controls with Enter or Space.
+  document.addEventListener('keydown', (e) => {
+    if (e.defaultPrevented || (e.key !== 'Enter' && e.key !== ' ')) return;
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const origin = e.target;
+    if (!(origin instanceof HTMLElement)) return;
+    if (origin.isContentEditable || origin.closest(NATIVE_CONTROLS)) return;
+    const target = origin.closest<HTMLElement>('[data-choice]');
+    if (!target || isNativeControl(target)) return;
+    if (e.key === ' ') e.preventDefault();
+    if (!e.repeat) target.click();
   });
 
   // Frame UI: selection tracking
@@ -159,13 +188,15 @@ function runCompanion(): void {
     const container = el.closest<HTMLElement>('.options') || el.closest<HTMLElement>('.cards');
     const multi = container && container.dataset.multiselect !== undefined;
     if (container && !multi) {
-      container.querySelectorAll('.option, .card').forEach(o => o.classList.remove('selected'));
+      container.querySelectorAll('.option, .card, [data-choice]').forEach(o => o.classList.remove('selected'));
     }
     if (multi) {
       el.classList.toggle('selected');
     } else {
       el.classList.add('selected');
     }
+    if (container) container.querySelectorAll<HTMLElement>('[data-choice]').forEach(syncAriaPressed);
+    syncAriaPressed(el);
     window.selectedChoice = el.dataset.choice;
   };
 

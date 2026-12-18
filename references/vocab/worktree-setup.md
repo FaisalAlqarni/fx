@@ -11,7 +11,10 @@ work belongs in a worktree.
 ```bash
 GIT_DIR=$(cd "$(git rev-parse --git-dir)" && pwd -P)
 GIT_COMMON=$(cd "$(git rev-parse --git-common-dir)" && pwd -P)
+START_HEAD=$(git rev-parse --verify HEAD 2>/dev/null || echo unborn)
 ```
+
+Keep `START_HEAD` visible: section 2 checks the new worktree against it.
 
 **Submodule guard:** `GIT_DIR != GIT_COMMON` is *also* true inside a submodule.
 Before concluding "already in a worktree", check:
@@ -38,7 +41,29 @@ standing instruction is that work happens in a worktree, so **do not ask**.
 ## 2. Prefer the harness's native tool
 
 If one exists (`EnterWorktree`, `WorktreeCreate`, a `/worktree` command, a
-`--worktree` flag) **use it.** It owns placement, branching and cleanup.
+`--worktree` flag) **use it.** It owns placement, branching and cleanup. Pass
+`START_HEAD` if the tool accepts a base ref.
+
+Some tools move the session into the new worktree; others only return its
+path. Run the check below, and all the work, in the new worktree.
+
+**Verify the base commit** (skip when `START_HEAD` is `unborn`). A native tool
+may branch from the remote default branch instead of `START_HEAD` and leave
+unpushed local commits behind, such as the plan just written. In the new
+worktree:
+
+```bash
+if [ "$(git rev-parse HEAD)" != "$START_HEAD" ]; then
+  if git merge-base --is-ancestor HEAD "$START_HEAD"; then
+    git merge --ff-only "$START_HEAD"
+  elif ! git merge-base --is-ancestor "$START_HEAD" HEAD; then
+    echo "DIVERGED: worktree=$(git rev-parse --short HEAD) start=$START_HEAD"
+  fi
+fi
+```
+
+`DIVERGED:`, or a failed `--ff-only` → stop and ask the user which commit to
+build on before resetting anything.
 
 **Using raw `git worktree add` when a native tool exists creates phantom state
 the harness cannot see or manage.** This is the most common mistake here.
@@ -56,10 +81,14 @@ state:
 **Verify it is git-ignored before creating anything:**
 
 ```bash
-git check-ignore -q .worktrees || git check-ignore -q worktrees
+git check-ignore -q "$LOCATION/"
 ```
 
-Not ignored → add it to `.gitignore` **first**. **An unignored worktree
+`$LOCATION` is the directory chosen above, not any other worktree directory:
+another ignored directory proves nothing about this one. Skip the check when
+`$LOCATION` is outside the repository (`git check-ignore` exits 128 there).
+
+Not ignored (exit 1) → add it to `.gitignore` **first**. **An unignored worktree
 directory commits the whole tree into the repo.**
 
 Then:

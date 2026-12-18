@@ -1,1 +1,9 @@
+# LF everywhere, including extensionless bash scripts: a CRLF shebang script
+# fails on a Windows checkout run under WSL or Git Bash.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.gif binary
+
 references/vendor/** -diff linguist-vendored

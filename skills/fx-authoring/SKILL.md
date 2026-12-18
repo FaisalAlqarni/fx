@@ -289,7 +289,8 @@ discipline skills.
 - [ ] Patterns identified in the rationalizations
 
 **GREEN**
-- [ ] `name` is letters, numbers, hyphens
+- [ ] `name` is lowercase letters, digits and hyphens (no leading, trailing or
+      doubled hyphen), matches the directory name, and is at most 64 chars
 - [ ] `description` is third person, starts with "Use when…", carries concrete
       triggers, and **summarizes no workflow**
 - [ ] Guidance **form matches the failure type**

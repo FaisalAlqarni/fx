@@ -38,6 +38,15 @@ assert.ok(review.includes('`mode: branch`'), 'fx-review tells each lens its mode
 const a11y = read('agents/fx-lens-a11y.md');
 assert.ok(a11y.includes('A state change signalled only by animation'), 'a11y: animation is never the only signal');
 assert.ok(a11y.includes('| Mirror in RTL | Never mirror |'), 'a11y: the RTL icon table exists');
+for (const [needle, why] of [
+  ['2.4.11', 'a11y: focus hidden by sticky chrome'],
+  ['2.5.7', 'a11y: drag has a single-pointer alternative'],
+  ['user-scalable=no', 'a11y: zoom is never disabled'],
+  ['2.5.3', 'a11y: visible label is in the accessible name'],
+  ['Two flips on one icon', 'a11y: RTL double flip'],
+  ['composite icon', 'a11y: composite icons part by part'],
+  ['spinners', 'a11y: spinners and fades are exempt from the reduced-motion check'],
+] as const) assert.ok(a11y.includes(needle), why);
 
 const polish = read('references/stacks/web-polish.md');
 for (const phrase of ['scale(0.97)', 'Never `ease-in`', 'under 300 ms', 'transition: all',
@@ -45,6 +54,10 @@ for (const phrase of ['scale(0.97)', 'Never `ease-in`', 'under 300 ms', 'transit
   assert.ok(polish.includes(phrase), `web-polish: ${phrase}`);
 }
 assert.ok(polish.includes('heuristics'), 'web-polish says its rules are heuristics');
+assert.ok(polish.includes('up to about 500 ms'), 'web-polish: modals, drawers and sheets may run longer than 300 ms');
+assert.ok(polish.includes('forced-colors'), 'web-polish: forced-colors keeps an edge under a shadow');
+const webRef = read('references/stacks/web.md');
+for (const phrase of ['100dvh', 'safe-area-inset', '16px']) assert.ok(webRef.includes(phrase), `web.md: ${phrase}`);
 
 const design = read('skills/fx-design/SKILL.md');
 const s5 = design.slice(design.indexOf('## 5. Structure, motion, background'), design.indexOf('## 6. Restraint'));

@@ -112,6 +112,19 @@
         eventQueue.push(event);
       }
     }
+    const NATIVE_CONTROLS = "button, a, input, select, textarea";
+    const isNativeControl = (el) => el.matches(NATIVE_CONTROLS);
+    function syncAriaPressed(el) {
+      if (!isNativeControl(el) || el.tagName === "BUTTON" || el.hasAttribute("aria-pressed")) {
+        el.setAttribute("aria-pressed", String(el.classList.contains("selected")));
+      }
+    }
+    document.querySelectorAll("[data-choice]").forEach((el) => {
+      if (isNativeControl(el)) return;
+      if (!el.hasAttribute("role")) el.setAttribute("role", "button");
+      if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+      if (!el.hasAttribute("aria-pressed")) syncAriaPressed(el);
+    });
     document.addEventListener("click", (e) => {
       if (!(e.target instanceof Element)) return;
       const target = e.target.closest("[data-choice]");
@@ -123,18 +136,31 @@
         id: target.id || null
       });
     });
+    document.addEventListener("keydown", (e) => {
+      if (e.defaultPrevented || e.key !== "Enter" && e.key !== " ") return;
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      const origin = e.target;
+      if (!(origin instanceof HTMLElement)) return;
+      if (origin.isContentEditable || origin.closest(NATIVE_CONTROLS)) return;
+      const target = origin.closest("[data-choice]");
+      if (!target || isNativeControl(target)) return;
+      if (e.key === " ") e.preventDefault();
+      if (!e.repeat) target.click();
+    });
     window.selectedChoice = null;
     window.toggleSelect = function(el) {
       const container = el.closest(".options") || el.closest(".cards");
       const multi = container && container.dataset.multiselect !== void 0;
       if (container && !multi) {
-        container.querySelectorAll(".option, .card").forEach((o) => o.classList.remove("selected"));
+        container.querySelectorAll(".option, .card, [data-choice]").forEach((o) => o.classList.remove("selected"));
       }
       if (multi) {
         el.classList.toggle("selected");
       } else {
         el.classList.add("selected");
       }
+      if (container) container.querySelectorAll("[data-choice]").forEach(syncAriaPressed);
+      syncAriaPressed(el);
       window.selectedChoice = el.dataset.choice;
     };
     window.brainstorm = {

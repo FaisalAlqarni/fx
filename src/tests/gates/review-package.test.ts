@@ -40,4 +40,9 @@ assert.ok(m && m[1] !== undefined && fs.existsSync(m[1]), 'the package path is p
 const empty = run(b, b);
 assert.strictEqual(empty.status, 3, 'an empty range still exits 3');
 assert.strictEqual(empty.stderr.trim(), `empty range ${b}..${b}: no commits to review`);
+const tree = git('rev-parse', `${a}^{tree}`);
+const treeRun = run(tree, b);
+assert.strictEqual(treeRun.status, 2, 'a tree id as BASE exits 2');
+assert.strictEqual(treeRun.stderr.trim(), `bad BASE: ${tree}`);
+assert.ok(m && m[1] !== undefined && fs.readFileSync(m[1], 'utf8').includes('Author: fx'), 'the package carries full commit messages, not one-line summaries');
 console.log('review-package.test: OK');

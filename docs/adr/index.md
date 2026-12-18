@@ -33,7 +33,7 @@
 | [0029](0029-per-task-review-is-the-reviewer-plus-tripwires.md) | Per-task review is the reviewer plus tripwires; every lens and devil's advocate run at the branch pass | 2026-09-30 | current |
 | [0030](0030-small-fixes-are-re-reviewed-by-the-controller.md) | Small fixes are re-reviewed by the controller, and test_all runs once | 2026-09-30 | current |
 | [0031](0031-model-routing-is-held-by-a-hook.md) | Model routing is held by a hook, not by prose | 2026-09-30 | current |
-| [0032](0032-the-preamble-carries-a-companion-tools-line.md) | The preamble carries a companion tools line | 2026-09-30 | current |
+| [0032](0032-the-preamble-carries-a-companion-tools-line.md) | The preamble carries a companion tools line | 2026-09-30 | superseded by 0067 |
 | [0033](0033-fx-brainstorm-ends-its-interview-with-a-confidence-check.md) | fx-brainstorm ends its interview with a confidence check | 2026-09-30 | superseded by 0045 |
 | [0034](0034-external-review-security-and-design-content-absorbed.md) | External review, security and design content is absorbed as text, never as lanes | 2026-09-30 | current |
 | [0035](0035-standing-rulings-live-in-one-repo-file.md) | Standing rulings live in one repo file, read at every session start | 2026-09-30 | current |
@@ -68,3 +68,4 @@
 | [0064](0064-the-transcript-path-is-recorded-in-the-git-common-dir.md) | The transcript path is recorded in the git common dir | 2026-10-27 | current |
 | [0065](0065-on-codex-fx-declares-the-model-and-renders-for-how-codex-loads-a-lane.md) | On Codex, fx declares the model, and the preamble is rendered for how Codex loads a lane | 2026-10-28 | current |
 | [0066](0066-a-system-model-is-the-record-for-the-system-flow-site.md) | A system model is the record for the system-flow site; its Markdown is generated | 2026-10-28 | accepted |
+| [0067](0067-with-semble-present-code-search-goes-to-semble-first.md) | With semble present, code search goes to semble first | 2026-12-18 | accepted |

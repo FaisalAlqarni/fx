@@ -46,6 +46,9 @@ finding; an unusable interface is.
 - Image or chart canvas with no `alt` / text alternative; decorative image
   missing `alt=""`.
 - Table without `<th>` and scope, or a layout grid marked up as a data table.
+- An accessible name that does not contain the visible label (WCAG 2.5.3): a
+  button showing "Send" with `aria-label="Submit message"` breaks voice control
+  users who say "click Send".
 
 **Keyboard and focus**
 
@@ -58,6 +61,10 @@ finding; an unusable interface is.
   Enter/Space, Escape.
 - A Turbo Stream or Stimulus update that replaces the element the user was
   focused on and drops focus to `<body>`.
+- A focused element fully hidden behind a sticky header, footer or banner
+  (WCAG 2.4.11). Pad the scroller by the sticky chrome's height.
+- A drag interaction with no single-pointer alternative, such as move-up and
+  move-down buttons on a sortable row or a menu on a kanban card (WCAG 2.5.7).
 
 **Dynamic content**
 
@@ -75,8 +82,13 @@ finding; an unusable interface is.
 - Text or UI contrast below 4.5:1 / 3:1: check the token values in the design
   system rather than eyeballing the hex.
 - Fixed heights or `overflow: hidden` that clip reflowed text at 200% zoom.
+- `maximum-scale=1` or `user-scalable=no` in the viewport meta (WCAG 1.4.4).
+  Remove it; iOS input zoom is fixed with a 16px input font size instead.
 - Interactive target under 24x24 CSS px with no spacing around it.
-- Animation with no `prefers-reduced-motion` guard.
+- Animation with no `prefers-reduced-motion` guard: parallax, autoplay,
+  spinning or large movement across the screen, and slide, scale or zoom
+  transitions. Loading spinners and progress, instant state changes, brief
+  press feedback and an opacity cross-fade stay allowed under the preference.
 - A state change signalled only by animation: every animated state needs a
   static cue too (text, an icon, or colour plus shape).
 
@@ -94,6 +106,10 @@ finding; an unusable interface is.
   | Text-block glyphs: alignment, lists, indent | Checkmarks |
   | Speaker and volume waves | Physical objects: clocks, cups, pencils |
   | "Send" style directional glyphs | Media playback controls (play and rewind keep tape direction) |
+- One flip mechanism per icon element. Two flips on one icon (a `scaleX(-1)`
+  class and an RTL-mirrored asset, say) can compound back to unflipped.
+- A composite icon judged as a whole: analyse it part by part. A badge or slash
+  overlay may keep its position while the base glyph flips.
 - A user-facing string hardcoded in the template instead of `t(...)`, or added
   to `en.yml` with no `ar.yml` counterpart.
 - Layout that assumes LTR ordering: flex/grid order, absolute positioning.

@@ -86,7 +86,8 @@ anything the code does deliberately that looks like a mistake.
 
 **Round 2, the workflow.** What must be true before a change ships; which branch
 is the base; where worktrees go; anything an agent should not touch without
-asking.
+asking. Then one optional question for security:
+`../../references/templates/threat-model.md`.
 
 Offer your own reading as the first option every time, drawn from step 1, so the
 common answer is one keystroke. You are asking to be corrected, not
@@ -233,9 +234,8 @@ working tree.
 ## 5. Wiring
 
 - **One line in `CLAUDE.md`** (and `AGENTS.md` if present) pointing at
-  `repo.md`. One line only: `repo.md` is loaded on demand, and inlining it
-  would put the whole project description in every session's context, which is
-  the cost this design exists to avoid.
+  `repo.md`. One line only: `repo.md` is loaded on demand (why: "What setup
+  deliberately does not create").
 - For opencode, the fx block goes in `AGENTS.md`. **Never write to
   `~/.claude/CLAUDE.md`**: that is the user's file.
 

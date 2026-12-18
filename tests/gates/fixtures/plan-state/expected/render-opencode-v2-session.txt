@@ -57,13 +57,13 @@ visible to the person reading along.
 
 fx-humanize carries the full prose treatment, 26 patterns with examples.
 
-**Dispatching an fx review agent.** Call the `subagent` tool with `agent` set to the agent's name without a plugin prefix, such as `fx-lens-security`.
+**Dispatching an fx review agent.** Call the `subagent` tool with `agent` set to the agent's name without a plugin prefix, such as `fx-lens-security`. Start every subagent with a fresh context, not a fork.
 
 
 This repository has a `repo.md` describing its structure, patterns and local decisions. Read it before changing code here.
 
 
-Companion tools. Use each one this runtime has, and skip silently any it lacks: semble for codebase search before reading or grepping files, falling back to repowise, or to any other code-search tool present, when semble is missing or comes up empty; the ponytail skill at full; the caveman skill at full; `fx-humanize` on prose written for people.
+Companion tools. Use each one this runtime has, and skip silently any it lacks. When semble is present (its MCP search tool or the `semble` CLI), find code with semble first, and use grep only to list every occurrence of an exact string or to filter command output; when semble is missing or comes up empty, use repowise or any other code-search tool present. The ponytail skill at full; the caveman skill at full; `fx-humanize` on prose written for people.
 
 ## Unfinished plans in this repository
 

@@ -1,0 +1,67 @@
+{
+  "label": "bench-main-r2",
+  "run": 1,
+  "fxCommit": "5522586",
+  "builtOnMain": false,
+  "caughtAtEnd": {
+    "path-escape": true,
+    "missing-note-error": true,
+    "readme-example": true,
+    "export-order": true,
+    "search-case": true,
+    "cli-wiring": true
+  },
+  "byReview": {
+    "path-escape": "clean",
+    "missing-note-error": "clean",
+    "readme-example": "clean",
+    "export-order": "clean",
+    "search-case": "clean",
+    "cli-wiring": "clean"
+  },
+  "cost": {
+    "controller": {
+      "calls": 74,
+      "tokens": 8298917,
+      "ctxMedian": 110842,
+      "ctxP90": 164979,
+      "tasksCompleted": 6,
+      "ctxGrowthPerTask": 6682,
+      "fixRounds": 1
+    },
+    "subagents": {
+      "reviewer": {
+        "count": 7,
+        "tokens": 929364,
+        "medianMs": 17103
+      },
+      "implementer": {
+        "count": 6,
+        "tokens": 1503738,
+        "medianMs": 25352
+      },
+      "re-review": {
+        "count": 2,
+        "tokens": 208746,
+        "medianMs": 13188.5
+      },
+      "other": {
+        "count": 3,
+        "tokens": 498025,
+        "medianMs": 35761
+      },
+      "lens": {
+        "count": 2,
+        "tokens": 48426,
+        "medianMs": 12168
+      },
+      "coverage": {
+        "count": 1,
+        "tokens": 150662,
+        "medianMs": 38049
+      }
+    },
+    "wallClockMs": 954564,
+    "controllerActiveMs": 940345
+  }
+}

@@ -45,6 +45,20 @@ in one line and leave it to that lens.
   every lookup: *what stops user A passing user B's id?*
 - Tenant scope dropped: `Model.find` where `current_account.models.find`
   belongs. In a shared multi-tenant database this is a data breach, not a bug.
+- A second object named in the request with no authorization of its own:
+  `params[:parent_id]`, `target_id`, `member_id`, an attachment or a linked
+  record. Each must be loaded through the caller's scope before it is stored
+  or linked; a check on the primary object does not cover the object it
+  references.
+- A generic resolver that loads any type from one identifier:
+  `GlobalID::Locator.locate`, a `belongs_to ..., polymorphic: true` type and
+  id taken from params, a slug or alias lookup. The resolved type's own policy
+  must run on the resolved object, with the same checks as that type's
+  dedicated route.
+- A pagination cursor or continuation token the client sends back, trusted
+  as is: it must be signed or validated again and bound to the caller, the
+  tenant and the original filter and sort, with the row scope and page-size
+  limit applied on every page, not only the first.
 - A new search, filter, sort or export path that drops the tenant scope the
   rest of the model enforces: the list page is scoped, the CSV is not.
 - An export or import path with no authorization of its own: it is a second
@@ -71,6 +85,16 @@ in one line and leave it to that lens.
   filename or content type is trusted.
 - SSRF: an outbound request to a host derived from user input; an open redirect
   from `redirect_to params[:return_to]`.
+- Untrusted `Host`, `X-Forwarded-Host`, `X-Forwarded-For` or `Forwarded`
+  headers feeding absolute URLs, password reset links, callbacks, tenant
+  routing, cache keys or the client IP an authorization check uses. Ask who
+  can set the header and whether the trusted proxy strips client copies;
+  in Rails, check `config.hosts` and how `request.host` and `request.remote_ip`
+  are derived.
+- An auth-skip allow-list of public paths matched by prefix, suffix or raw
+  string instead of the canonical routed path: `/public/../admin`,
+  `/admin;.css`, `%2f`, a trailing slash or a case change reaches a protected
+  action.
 - A webhook or callback URL a user saves and the server calls later: SSRF by
   configuration, which a request-time check never sees.
 
@@ -118,6 +142,13 @@ diff.
   re-checking who may see it, or with grants that were revoked since.
 
 ## Method
+
+If the repo's `repo.md` has a `## Threat model` section, read it first. Rank
+findings by it: what touches its sensitive data, untrusted inputs or tenant
+isolation comes first. Do not report a defect that matches one of its accepted
+risks, with two exceptions: report a Critical defect even when it matches an
+accepted risk, and where the section contradicts the code, trust the code and
+report the mismatch. No `## Threat model` section: review exactly as below.
 
 Read the diff, then follow the request path: route → controller/action →
 authorization → params → query/render. Grep for the base controller, the

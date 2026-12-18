@@ -78,8 +78,20 @@ write(path.join(sub, 'h-implementer.jsonl'), [
   asst(311, 'Status: DONE at head 9abcdef.'),
 ]);
 
+// A controller may fill the template into a file and dispatch a pointer to it
+// (seen in a 2026-12-17 bench run); the opening line then names the role.
+write(path.join(sub, 'h-pointer.jsonl'), [
+  user(400, 'You are the implementer for task 08 (Export) of a small Node CLI notebook. Your full instructions are in this file; read it first.'),
+  asst(401, '- **Status:** DONE\n- **Commits:** a056bcf..589982b\n- **Tests:** 20/20'),
+]);
+// A fix round in that form starts later than the original and never wins.
+write(path.join(sub, 'i-pointer-fix.jsonl'), [
+  user(450, 'You are the implementer for fix round 1 of task 08 (Export).'),
+  asst(451, '- **Commits:** 589982b..7777777'),
+]);
+
 assert.deepStrictEqual(JSON.parse(execFileSync('node', [BIN, ctl], { encoding: 'utf8' })), // ts-gate-ok: the test parses output it just produced
-  { '01': '4444444abc', '03': 'bbbbbbb', '05': 'fffffff', '06': '5d6e7f8', '07': '9abcdef' });
+  { '01': '4444444abc', '03': 'bbbbbbb', '05': 'fffffff', '06': '5d6e7f8', '07': '9abcdef', '08': '589982b' });
 
 const p = spawnSync('node', [BIN], { encoding: 'utf8' });
 assert.strictEqual(p.status, 2, 'no argument exits 2');

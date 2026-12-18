@@ -56,4 +56,4 @@ visible to the person reading along.
 
 {{LANE:fx-humanize}} carries the full prose treatment, 26 patterns with examples.
 
-**Dispatching an fx review agent.** {{DISPATCH}}
+**Dispatching an fx review agent.** {{DISPATCH}} Start every subagent with a fresh context, not a fork.

@@ -80,6 +80,7 @@ A claim with no verdict is a build error.
 | Critical Rules: 5 DOs and 5 DON'Ts | P |
 | Example Output | D: illustrative; every rule it demonstrates is stated normatively. Reinstate if the format proves unclear |
 |: | **Added:** `[MODEL]` required (standard tier by default, most capable only with a stated reason) · Global Constraints block · carried deferred/parked findings for triage · tautological-assertion check · nothing-leaves-the-machine |
+|: | **Added from superpowers 7.1.0 (2026-12-17):** a repo rule violation is Critical or Important; a pre-existing defect is checked against the baseline and not charged to this change; an open question carries no invented premise |
 
 ## superpowers:receiving-code-review (99 to 183)
 

@@ -1,5 +1,5 @@
 ---
-description: Draft a pull request description to paste: what and why, changes, evidence, merge danger. Never pushes or opens a PR
+description: Draft a pull request description to paste: what and why, changes, evidence, merge danger, deferred minor findings. Never pushes or opens a PR
 disable-model-invocation: true
 argument-hint: "[base-branch]"
 ---
@@ -16,7 +16,8 @@ command, and never open or edit a pull request.**
 
 - `git log --oneline <base>..HEAD` and `git diff --stat <base>...HEAD`.
 - When the branch came from a plan: `docs/plans/<slug>/design.md` and
-  `state.md` (test evidence per task, `Ruling:` lines).
+  `state.md` (test evidence per task, `Ruling:` lines, and every
+  `Task <NN>: minor (deferred): <one-liner>` line for "Deferred minor findings").
 
 ## Write
 

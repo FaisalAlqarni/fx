@@ -85,7 +85,8 @@ const ADDRESSING: Record<Harness, Addressing> = {
       + path.join(ROOT, 'skills') + '/<lane>/SKILL.md`, for example `'
       + path.join(ROOT, 'skills', 'fx-brainstorm', 'SKILL.md') + '`. The user types a lane as `$fx:fx-tdd`; you read its file',
     readRule: 'Reading that file is how a lane is invoked here: read all of it, and treat it as binding.',
-    dispatch: 'Call `spawn_agent` with `agent_type` set to the role\'s name, such as `fx-lens-security`. '
+    dispatch: 'Call `spawn_agent` with `task_name`, `fork_turns: "none"`, and `agent_type` set to the '
+            + 'role\'s name, such as `fx-lens-security`. '
             + 'Always pass `agent_type`: without it the role is not applied, and the child runs as a copy of you.',
   },
 };
@@ -123,9 +124,10 @@ function companions(cwd: string, lane: (name: string) => string): string | null 
         + 'this is the default companions line, and any override there is not applied.)';
     }
   }
-  return 'Companion tools. Use each one this runtime has, and skip silently any it lacks: '
-    + 'semble for codebase search before reading or grepping files, falling back to '
-    + 'repowise, or to any other code-search tool present, when semble is missing or comes up empty; the '
+  return 'Companion tools. Use each one this runtime has, and skip silently any it lacks. '
+    + 'When semble is present (its MCP search tool or the `semble` CLI), find code with semble first, '
+    + 'and use grep only to list every occurrence of an exact string or to filter command output; '
+    + 'when semble is missing or comes up empty, use repowise or any other code-search tool present. The '
     + 'ponytail skill at full; the caveman skill at full; '
     + `\`${lane('fx-humanize')}\` on prose written for people.` + unread;
 }

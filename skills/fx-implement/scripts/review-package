@@ -25,8 +25,8 @@ head=$3
 
 root=$(git rev-parse --show-toplevel) || { echo "not a git repo" >&2; exit 2; }
 
-git rev-parse --verify --quiet "$base" >/dev/null || { echo "bad BASE: $base" >&2; exit 2; }
-git rev-parse --verify --quiet "$head" >/dev/null || { echo "bad HEAD: $head" >&2; exit 2; }
+git rev-parse --verify --quiet "${base}^{commit}" >/dev/null 2>&1 || { echo "bad BASE: $base" >&2; exit 2; }
+git rev-parse --verify --quiet "${head}^{commit}" >/dev/null 2>&1 || { echo "bad HEAD: $head" >&2; exit 2; }
 
 # A HEAD that moved off the branch gives a non-empty range of the wrong commits.
 if ! git merge-base --is-ancestor "$base" "$head"; then
@@ -59,7 +59,7 @@ fi
   echo "# Review package: ${base}..${head}"
   echo
   echo "## Commits"
-  git log --oneline "${base}..${head}"
+  git log --format=medium "${base}..${head}"
   echo
   echo "## Files changed"
   git diff --stat "${base}..${head}"

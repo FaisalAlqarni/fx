@@ -277,7 +277,7 @@ function classify(records: Rec[], meta: Meta | null): string {
   if (/You are re-reviewing/.test(text) || /re-review template/i.test(text) || /scoped re-reviewer/i.test(text)) return 're-review';
   if (/You are reviewing/.test(text) || /You are a senior code reviewer/.test(text)
     || /task reviewer template/i.test(text) || /branch reviewer template/i.test(text)
-    || /broad whole-branch reviewer/i.test(text)) return 'reviewer';
+    || /broad whole-branch reviewer/i.test(text) || /You are the task reviewer for task/.test(text)) return 'reviewer';
   if (/You are implementing task/.test(text) || /You are the implementer for/.test(text)) return 'implementer';
   if (/coverage audit/i.test(text)) return 'coverage';
   if (!agentType && /security|database|accessibility|a11y|silent.failure|pipeline/i.test(text)) return 'lens';

@@ -42,7 +42,7 @@ A claim with no verdict is a build error.
 | 62 | K | Explore project state first: files, docs, recent commits |
 | 63 to 67 | K | Scope assessment before detail; flag multi-subsystem immediately; decompose; each sub-project gets its own cycle |
 | 68 to 70 | S | **"Ask questions one at a time / only one question per message"** → **2 to 4 related questions per round.** Your decision: one-at-a-time loses the tree when an answer opens a branch; the whole frontier is a scattergun |
-| 69 | K | "Prefer multiple choice when possible, but open-ended is fine" |
+| 69 | S | "Prefer multiple choice when possible, but open-ended is fine" → the why is an "I think" line or one bare open question, then multiple choice with trade-offs and a pick (superpowers 7.0.2 and 7.1.0) |
 | 71 | K | Focus on purpose, constraints, success criteria |
 | 72 to 75 | K | 2 to 3 approaches with trade-offs; conversational; lead with the recommendation; **YAGNI ruthlessly** |
 | 76 to 80 | S | **Present the design in sections, approval after each** replaced by writing each section into design.md and one review of the file, seams included (ADR 0045). Sections still scale to complexity and cover architecture/components/data flow/error handling/testing |
@@ -58,7 +58,7 @@ A claim with no verdict is a build error.
 | 108 to 114 | K | Offer just-in-time, never upfront; wait for a real visual question; **its own message with nothing else**; wait; `--open` on accept; don't re-offer on decline |
 | 115 to 121 | K | Per-question decision; the see-vs-read test; the browser list; the terminal list; **a UI topic is not automatically a visual question**; both worked examples |
 | (unnumbered) | X | superpowers 6.3.0 `spec-document-reviewer-prompt.md`: unused by the 6.3.0 SKILL.md and superseded upstream by the builder check; not carried |
-| 122 | V | The `visual-companion.md` guide and its 5 scripts (`server.cjs`, `helper.js`, `frame-template.html`, `start-server.sh`, `stop-server.sh`) are **copied verbatim**: they are working code, not prose to rewrite. `server.cjs` and `helper.js` are now generated from TypeScript in `src/skills/fx-brainstorm/scripts/` with the same behaviour, except one fix (task 06, superpowers 7.0.0): mockup content is inserted literally, so `$&` and `$'` survive; the other three stay verbatim. Added: the server is localhost-only and writes into the project; nothing is published |
+| 122 | V | The `visual-companion.md` guide and its 5 scripts (`server.cjs`, `helper.js`, `frame-template.html`, `start-server.sh`, `stop-server.sh`) are **copied verbatim**: they are working code, not prose to rewrite. `server.cjs` and `helper.js` are now generated from TypeScript in `src/skills/fx-brainstorm/scripts/` with the same behaviour, except one fix (task 06, superpowers 7.0.0): mockup content is inserted literally, so `$&` and `$'` survive. Ported from superpowers 7.0.2 and 7.1.0 (2026-12-17): `start-server.sh` refuses a value flag with no value; `helper.js` gives non-native choices keyboard access (role, tabindex, `aria-pressed`, Enter and Space); `frame-template.html` adds a focus outline and the `.card-image` layout. `stop-server.sh` stays verbatim. Added: the server is localhost-only and writes into the project; nothing is published |
 
 ## mattpocock:grilling (123 to 141)
 

@@ -66,11 +66,23 @@ child. `task_name` is a free label. The spawn message is encrypted in transit
 to hooks.
 
 Dispatch an fx review role with `agent_type` set to the role's name, such as
-`fx-lens-security`. Always pass it. A spawn copies the parent's whole history
-by default, and in that mode a role applies only when `agent_type` names it,
-so a spawn without it runs as a copy of the parent with none of the role's
-instructions. The `agent_type` parameter itself exists only while at least one
-user-defined role is installed.
+`fx-lens-security`, and pass `task_name`, which Codex requires. Always pass
+`agent_type`. A spawn copies the parent's whole history by default
+(`fork_turns` omitted or `"all"`), and a spawn without `agent_type` runs as a
+copy of the parent with none of the role's instructions. Pass
+`fork_turns: "none"` on every dispatch, lens and reviewer included: fx wants an
+unprimed reviewer and a fresh implementer, and a fresh spawn avoids the fork
+question below. The `agent_type`
+parameter itself exists only while at least one user-defined role is installed.
+
+MEASURED 2026-12-17 on Codex CLI 0.178.0 (`codex exec`, `gpt-6-luna`):
+`agent_type` is accepted on a full-history fork and the role applies, its own
+`model` included; it also works with `fork_turns: "none"`. A fork without
+`agent_type` answered as a plain copy of the parent. Some guides say
+full-history forks reject `agent_type`. The binary holds such an error ("Full-history
+forked agents inherit the parent agent type; omit agent_type, or spawn without
+a full-history fork.") but it did not fire here. Not run: the interactive TUI,
+other model presets, and roles discovered from `~/.codex/agents/`.
 
 Codex reads roles once, when a session starts, before any hook runs. Roles
 planted or repaired during a session, by fx's SessionStart hook or by

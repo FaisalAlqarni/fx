@@ -101,6 +101,18 @@ If the pieces cannot yet be named precisely, read `../../references/wayfinder.md
 
 ## 3. Interview in clustered rounds
 
+**Open by restating the request** in your own words: what they want, who it is
+for, and why, as far as they have said. If they have not said why and the
+request and project make it plain, say what you take it to be for in a line
+that starts "I think", so they can correct it. If you can't tell, the why
+question is your whole first message's question: one plain-text sentence that
+ends at its question mark, so their own words fill the answer.
+
+> What do you want the weekly summary email for?
+
+The why is that "I think" line or that one sentence. Options start with the
+how.
+
 Map the design as a **tree**: every decision branches into the decisions that
 hang off it. The **frontier** is every decision whose prerequisites are already
 settled: the questions you can ask *now* without guessing at answers you
@@ -108,14 +120,16 @@ haven't heard yet.
 
 **Ask 2 to 4 related questions per round: one topic per round.** Not one at a
 time (loses the tree the moment an answer opens a new branch), not the whole
-frontier (scattergun). **A question whose answer depends on another question
+frontier (scattergun). The one exception is the first message's why question,
+when you ask one: it stands alone. **A question whose answer depends on another question
 still open in this round belongs to a later round, not this one.**
 
 Use the host's interactive question tool: `AskUserQuestion` in Claude Code
 (max 4 questions × 4 options; recommendation first, labeled "(Recommended)";
 `multiSelect` where choices aren't exclusive). No such tool (opencode) → fall
-back to numbered text with a recommendation on each. **Prefer multiple choice
-where it fits; open-ended is fine too.**
+back to numbered text with a recommendation on each. **Once you know why**
+they want it, put a decision with nameable choices as multiple choice, each
+with what it trades off and your pick.
 
 Each round's answers reshape the tree: settled decisions push the frontier
 outward and unblock questions that depended on them. Recompute and ask again.
