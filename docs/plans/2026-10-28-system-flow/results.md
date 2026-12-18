@@ -58,7 +58,7 @@ Receipts (`diagrams/<name>.receipt.json`): all five `ok: true`, `status: pass`, 
 
 `fx-theme:begin` blocks (and `fx-theme:end`): exactly 1 in each of the five archify pages (`arch-level0`, `arch-api`, `seq-api-prompt-answer`, `seq-api-prompt-answer-p2`, `flow-api-header-cache`).
 
-Outside references: the only `http(s)://` attribute value in `index.html` and the five diagram pages is archify's credit link `href="https://github.com/tt-a1i/archify"` (5 occurrences, one per archify page); it is a hyperlink, not a load, and the build now keeps the pages.
+Outside references: the only `http(s)://` attribute value in `index.html` and the five diagram pages is archify's credit link to the archify repository (5 occurrences, one per archify page); it is a hyperlink, not a load, and the build now keeps the pages.
 
 Note on shortening: the build shortened 5 sublabels on `arch-level0`, 2 on `arch-api` and 1 sequence participant label to fit archify's measure. The model text is unchanged; only the archify spec carries the shorter text.
 

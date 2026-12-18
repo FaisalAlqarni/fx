@@ -1,6 +1,6 @@
 # Compare 4: TDD and debugging (upstream vs fx)
 
-fx at `/development/fx` main dd99986. superpowers at v7.0.1 (base v6.3.0). mattpocock-skills at master 5beb35b (base 1.2.3 = 30204e6). Release labels for mattpocock: "1.3.0", "1.3.1", or "master, unreleased".
+fx at `/development/fx` main dd99986. superpowers at v7.0.1 (base v6.3.0). Matt Pocock's skills at master 5beb35b (base 1.2.3 = 30204e6). Release labels for Matt Pocock's skills: "1.3.0", "1.3.1", or "master, unreleased".
 
 Byte budget that binds every proposal below: `skills/fx-tdd/SKILL.md` is 18,675 bytes and `skills/fx-debug/SKILL.md` is 18,540 bytes, against the 20,000 cap. Headroom is about 1,300 and 1,450 bytes. Each inline proposal states its rough size; anything longer goes to a reference.
 
@@ -24,11 +24,11 @@ Read in full unless marked.
 - `test-academic.md` 14
 - `test-pressure-1.md` 58, `test-pressure-2.md` 68, `test-pressure-3.md` 69
 
-**mattpocock-skills 5beb35b, `skills/engineering/tdd/`**
+**Matt Pocock's skills 5beb35b, `skills/engineering/tdd/`**
 - `SKILL.md` 38, `tests.md` 77, `mocking.md` 59, `agents/openai.yaml` 3
 - `docs/engineering/tdd.md` 94 (user doc page, read as "any other file")
 
-**mattpocock-skills 5beb35b, `skills/engineering/diagnosing-bugs/`**
+**Matt Pocock's skills 5beb35b, `skills/engineering/diagnosing-bugs/`**
 - `SKILL.md` 138, `scripts/hitl-loop.template.sh` 44, `agents/openai.yaml` 3
 - `docs/engineering/diagnosing-bugs.md` 94
 - `git diff 30204e6 HEAD` for both skills and both doc pages; commit-to-tag mapping for f3fc563, 3f59913 (no tag, so master only), d80fa0f and 1dab982 (v1.3.0)
@@ -58,7 +58,7 @@ Verdict key: **gap** (fx lacks it), **upstream better**, **fx better**, **equiva
 | T2 | `SKILL.md:121-128`: "Confirm: Test fails (not errors)". | `fx-tdd/SKILL.md:186-198`: runtime RED **or** compile-time RED. | **fx better** | Upstream still rejects a correct compile-time RED in C#, Kotlin and Swift (fx COVERAGE "would have shipped as a bug"). | Keep. | none |
 | T3 | `SKILL.md:75-105, 134-164, 256-291`: TypeScript Good/Bad examples for RED, GREEN, plus a worked bug-fix example. | Prose only (`fx-tdd:156`, `:216-218`). `fx-tdd/COVERAGE.md:26` says the "good/bad annotations" were kept, but SKILL.md carries none. | **equivalent** on method. COVERAGE overstates. | The examples cost bytes fx does not have, and the Ruby `good-tests-examples.md` covers the same ground. | `fx-tdd/COVERAGE.md:26`, change K to S: "examples superseded by prose plus `good-tests-examples.md`". | S |
 | T4 | `SKILL.md:208-220`: points to writing-good-tests for four rules. | `fx-tdd:104-105` points to good-tests + examples. | **equivalent** | | none | |
-| T5 | `writing-good-tests.md:114-117` "Make doubles specific: when arguments, call counts, or ordering are part of the contract, assert them." | `good-tests.md:112-114` keeps this, **and** `good-tests.md:173-175` (taken from mattpocock `tests.md:38-45`) lists "asserting call counts or ordering" as a red flag. | **fx defect** created by the merge. The two sources say this in different skills; fx put both in one file without reconciling them. | An agent reading the red flag deletes a call-count assertion that is the contract (for example "SMS sent exactly once"), and an agent reading the other rule keeps `receive(:process)` on an internal collaborator. | `good-tests.md:174`: change "asserting call counts or ordering" to "asserting call counts or ordering on **internal** collaborators (at a boundary where count or order is the contract, assert it: see Make doubles specific)". | S |
+| T5 | `writing-good-tests.md:114-117` "Make doubles specific: when arguments, call counts, or ordering are part of the contract, assert them." | `good-tests.md:112-114` keeps this, **and** `good-tests.md:173-175` (taken from Matt Pocock's `tests.md:38-45`) lists "asserting call counts or ordering" as a red flag. | **fx defect** created by the merge. The two sources say this in different skills; fx put both in one file without reconciling them. | An agent reading the red flag deletes a call-count assertion that is the contract (for example "SMS sent exactly once"), and an agent reading the other rule keeps `receive(:process)` on an internal collaborator. | `good-tests.md:174`: change "asserting call counts or ordering" to "asserting call counts or ordering on **internal** collaborators (at a boundary where count or order is the contract, assert it: see Make doubles specific)". | S |
 | T6 | `writing-good-tests.md:47-52`: documents that instruct agents are tested by the consuming agent's behavior "(superpowers:writing-skills)". | `good-tests.md:40-41`: same rule, but no pointer. | **upstream better** (has a pointer) | An agent asked to "add a test" for a SKILL.md change has nowhere to go and greps the text instead. | `good-tests.md:41`: append "(method: `fx-authoring`, pressure scenarios in `skill-testing.md`)". This is a lane name, not a reference link, so it keeps fx's leaves-only rule. | S |
 | T7 | `writing-good-tests.md:27-39, 83-112`: inline TS examples (mirror assertion, mock existence, swallowed write). | Moved to `good-tests-examples.md` in Ruby. `good-tests.md:82` is now a heading, "Verify through the interface, not around it", **with no body**. | **fx defect** | The rule exists only as a heading. An agent that loads good-tests.md and not the examples file gets no rule. | `good-tests.md:82`: add one sentence under the heading: "Assert through the public interface (create, then read back through the API), never by querying the database or another side channel." | S |
 | T8 | `writing-good-tests.md:157-169`: the mutation check. | `good-tests.md:186-212` adds: never revert a mutation with VCS; check the mutation is in the same layer as the claim. | **fx better** | Two measured incidents back these rules (`good-tests-examples.md:145-177`). | Keep. | none |
@@ -81,7 +81,7 @@ Verdict key: **gap** (fx lacks it), **upstream better**, **fx better**, **equiva
 | D11 | `test-pressure-1..3.md`, `test-academic.md`, `CREATION-LOG.md`: three pressure scenarios (production outage with $15k/min, sunk cost plus sleep-timeouts, authority on a Zoom call) and how they were run. | Dropped as dev artifacts (`fx-debug/COVERAGE.md:59-61`). fx has the method (`references/vocab/skill-testing.md:49-58`), but `tests/lane-triggering/` only tests whether a lane fires, not whether the agent complies with it under pressure. | **gap** (no compliance fixtures for fx-debug or fx-tdd) | These scenarios are free regression fixtures for the next edit to either lane. fx-authoring tells you to pressure-test, but there is nothing on disk to rerun. Pressure-2 also exercises D9 directly (sleep 100 → 5000). | Port the three scenarios, with fx wording and Rails context, to `tests/compliance/fx-debug/` and two TDD ones ("I stubbed it out and put it back"; "task says skip tests") to `tests/compliance/fx-tdd/`. Run them per `skill-testing.md`. | M |
 | D12 | `SKILL.md:44` "four phases"; `CREATION-LOG.md:84-87`: a note that TDD's "simplest code" is not debugging's "root cause". | fx-debug Phase 5 hands off to fx-tdd for RED/GREEN only (`:325-326`), and `:334-338` "find every caller... smallest change in the wrong place is a second bug". | **fx better** | fx says outright that the minimal-code ladder does not override fixing at the source. | none | |
 
-### 2.3 mattpocock `tdd` (SKILL.md, tests.md, mocking.md, docs page)
+### 2.3 Matt Pocock's `tdd` (SKILL.md, tests.md, mocking.md, docs page)
 
 | # | Upstream says | fx says | Verdict | Why it matters | Proposed change | Size |
 |---|---|---|---|---|---|---|
@@ -94,7 +94,7 @@ Verdict key: **gap** (fx lacks it), **upstream better**, **fx better**, **equiva
 | M7 | `SKILL.md:26` "call the Skill tool with codebase-design" (1.3.0). | `fx-tdd:125-129` reads `references/vocab/codebase-design.md`. | **fx better** for fx | One claimant per intent, and a reference is not a session. | none | |
 | M8 | `docs/engineering/tdd.md:80-87` "It's working if": six observable signs (stops to name seams; one test then code; names read as capabilities; literal expectations; renaming an internal breaks nothing; mocks only at boundaries). | Absent as an observable list; fx's checklist (`fx-tdd:360-376`) is agent-facing. | **upstream better** as eval criteria | These signs can be checked in a transcript, so they make good pass criteria for the D11 compliance fixtures. | Use them as the pass criteria in `tests/compliance/fx-tdd/` (D11). No lane text. | S, within D11 |
 
-### 2.4 mattpocock `diagnosing-bugs` (SKILL.md, hitl-loop, docs page)
+### 2.4 Matt Pocock's `diagnosing-bugs` (SKILL.md, hitl-loop, docs page)
 
 | # | Upstream says | fx says | Verdict | Why it matters | Proposed change | Size |
 |---|---|---|---|---|---|---|
@@ -125,12 +125,12 @@ Verdict key: **gap** (fx lacks it), **upstream better**, **fx better**, **equiva
 ## 4. Top recommendations (ranked)
 
 1. Reconcile condition-based waiting with "polling is not the fix": rewrite the reference stack-neutral, with a "which one" rule and the Capybara/ActiveJob idioms, and delete the Lace `.ts` file (D9, D10).
-2. Make the regression red-green proof say how to revert: copy aside, undo by hand, `diff` to prove it landed, never `git checkout`/`stash`. Add the forced-red `diff` line to fx-debug Phase 5 (B1, mattpocock f3fc563, master).
+2. Make the regression red-green proof say how to revert: copy aside, undo by hand, `diff` to prove it landed, never `git checkout`/`stash`. Add the forced-red `diff` line to fx-debug Phase 5 (B1, Matt Pocock's skills f3fc563, master).
 3. Name every test failure you saw in the report, including ones you did not cause, scoped to `test_scope` (T1, superpowers 6.4.1).
-4. One line per proposed seam saying what it catches and what it misses (M1, mattpocock 3f59913, master).
-5. Do not drive RED from a browser or system spec; add it once the behavior works (M4, mattpocock doc).
+4. One line per proposed seam saying what it catches and what it misses (M1, Matt Pocock's skills 3f59913, master).
+5. Do not drive RED from a browser or system spec; add it once the behavior works (M4, Matt Pocock's skills doc).
 6. Fix the call-count contradiction inside good-tests.md (T5).
-7. Add the fx-debug Phase 6 prevention question, pointing to the adopted retro lane and fx-architecture without auto-invoking either (B2, mattpocock 1.3.0/1.3.1).
+7. Add the fx-debug Phase 6 prevention question, pointing to the adopted retro lane and fx-architecture without auto-invoking either (B2, Matt Pocock's skills 1.3.0/1.3.1).
 8. Point fx-debug's "evidence before claims" at `verification.md` instead of fx-implement's inline Iron Law (D2).
 9. Root-cause-tracing clean-up: resolve the dead-end contradiction, replace the hardcoded `docker compose ... rspec` with `test_one`, and add a runnable polluter loop plus `rspec --bisect` (D5, D6, D7).
 10. Port the pressure scenarios as compliance fixtures for fx-debug and fx-tdd, using upstream's "It's working if" lists as pass criteria (D11, M8, B9). Also apply the small ledger and text fixes: GLOSSARY rename (M2), empty heading (T7), dash artifacts (T9), and COVERAGE drift (T3, B3, D10).

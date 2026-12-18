@@ -174,7 +174,7 @@ Under `**RTL and localisation**`, replace `- Directional icons (chevrons, arrows
 ```markdown
 **No SEO or marketing audit.** Half of a useful SEO audit is marketing
 strategy, and the rest needs a live site and search-console access that fx
-lanes do not have. `seo-audit` (coreyhaines31/marketingskills) can be
+lanes do not have. `seo-audit` (marketingskills) can be
 installed beside fx; its triggers do not contest a lane. `ai-seo` was
 rejected outright: its claims are vendor anecdotes and it changes monthly.
 
@@ -184,7 +184,7 @@ off the machine by default, a second claimant for web research, and little
 over the runtime's own fetch, context7 and a browser driver.
 ```
 
-- [ ] **8. Write ADR-0034** at `docs/adr/0034-external-review-security-and-design-content-absorbed.md`. H1: `# External review, security and design content is absorbed as text, never as lanes`. Prose: the rule (one claimant per intent, so external skills become content in existing prompts and lenses); per source, what was taken and where it went (akkie76/code-review-skills: four review items, task 07; cloudflare/security-audit-skill: eight checks plus two branch-only, task 08; emil-design-eng and better-ui: `web-polish.md` and two a11y checks, this task, with press scale 0.97 chosen over 0.96); what was not adopted (firecrawl-search, seo-audit, ai-seo, the React-only parts, the review scheme and sandboxed workflow) and why; that ADR-0012 is amended.
+- [ ] **8. Write ADR-0034** at `docs/adr/0034-external-review-security-and-design-content-absorbed.md`. H1: `# External review, security and design content is absorbed as text, never as lanes`. Prose: the rule (one claimant per intent, so external skills become content in existing prompts and lenses); per source, what was taken and where it went (code-review-skills: four review items, task 07; security-audit-skill: eight checks plus two branch-only, task 08; emil-design-eng and better-ui: `web-polish.md` and two a11y checks, this task, with press scale 0.97 chosen over 0.96); what was not adopted (firecrawl-search, seo-audit, ai-seo, the React-only parts, the review scheme and sandboxed workflow) and why; that ADR-0012 is amended.
 
 - [ ] **9. Run it: verify GREEN**
 

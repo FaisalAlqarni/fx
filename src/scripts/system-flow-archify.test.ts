@@ -53,7 +53,7 @@ if (bad && process.env.FAKE_NOISY === '1') {
   process.stdout.write(JSON.stringify({ ok: false, code: 'geometry/edge-through-node' }) + '\\n');
   for (let i = 1; i <= 25; i++) process.stderr.write('err ' + i + '\\n');
 }
-if (!bad) fs.writeFileSync(out, '<!doctype html><html><head><style>:root{--bg:#000}</style></head><body><a href="#top">top</a><a class="diagram-guide-credit" href="https://github.com/tt-a1i/archify">archify</a><img src="data:image/png;base64,AA">' + (process.env.FAKE_LEAK === name ? '<script src="https://cdn.example/x.js"></script>' : '') + name + '</body></html>');
+if (!bad) fs.writeFileSync(out, '<!doctype html><html><head><style>:root{--bg:#000}</style></head><body><a href="#top">top</a><a class="diagram-guide-credit" href="https://example.com/archify">archify</a><img src="data:image/png;base64,AA">' + (process.env.FAKE_LEAK === name ? '<script src="https://cdn.example/x.js"></script>' : '') + name + '</body></html>');
 if (!bad && process.env.FAKE_EVIDENCE === '1') fs.writeFileSync(evidence, '{}');
 fs.appendFileSync(process.env.FAKE_LOG, JSON.stringify({ args: a, name, messages, start, end: now() }) + '\\n');
 process.exit(bad ? 1 : 0);
@@ -223,7 +223,7 @@ const varOf = (css: string, name: string): string[] => [...css.matchAll(new RegE
     assert.deepStrictEqual(outsideRefs(read(f, `${D}/${n}.html`)), [], n);
   }
   // A link is not a load: anchors stay. Loads leave the site by a scheme, //, a root path, or ../ above the site from diagrams/.
-  const page = '<a href="//x.io/a"></a><a href="https://github.com/tt-a1i/archify">c</a><link rel="stylesheet" href=\'http://y\'>'
+  const page = '<a href="//x.io/a"></a><a href="https://example.com/archify">c</a><link rel="stylesheet" href=\'http://y\'>'
     + '<img src="assets/a.png"><img src="data:image/png;base64,AA"><img srcset="a.png 1x, https://z.io/b.png 2x"><script src="../../up.js"></script>'
     + '<link rel="stylesheet" href="../assets/ok.css"><img src="/root.png">'
     + '<style>@import "https://i.io/x.css"; @import url(../../w.css); .a{background:url(https://u.io/p.png)} .b{background:url("data:image/png;base64,AA")} .c{background:url(\'../assets/k.png\')}</style>';

@@ -4,7 +4,7 @@
 **Blocked by:** 03
 **Phase:** Polish
 
-**What to build:** four checks from `akkie76/code-review-skills` (MIT), absorbed into the prompts fx already has, with no new agent. The task reviewer sweeps unchanged callers and variants when a shared contract changes, re-reads every fact it cites before reporting, and flags test constants copied from the implementation. Devil's advocate in code mode hunts the caller and variant break. The branch reviewer flags docs, runbooks and examples the diff made stale.
+**What to build:** four checks from `code-review-skills` (MIT), absorbed into the prompts fx already has, with no new agent. The task reviewer sweeps unchanged callers and variants when a shared contract changes, re-reads every fact it cites before reporting, and flags test constants copied from the implementation. Devil's advocate in code mode hunts the caller and variant break. The branch reviewer flags docs, runbooks and examples the diff made stale.
 
 **Files:**
 - Modify: `skills/fx-implement/task-reviewer-prompt.md`
@@ -41,7 +41,7 @@
 
 ```js
 'use strict';
-// Checks absorbed from akkie76/code-review-skills into existing prompts.
+// Checks absorbed from code-review-skills into existing prompts.
 const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');

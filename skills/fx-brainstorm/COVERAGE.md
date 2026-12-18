@@ -3,12 +3,12 @@
 Sources:
 - `superpowers:brainstorming` @ 6.3.0: claims 1 to 122
   (+ its `visual-companion.md` guide and `scripts/`)
-- `mattpocock:grilling` @ 1.2.3: claims 123 to 141
-- `mattpocock:to-spec` @ 1.2.3: claims 142 to 182
-- `mattpocock:domain-modeling` (+ `CONTEXT-FORMAT.md`, `ADR-FORMAT.md`): read
+- Matt Pocock's `grilling` @ 1.2.3: claims 123 to 141
+- Matt Pocock's `to-spec` @ 1.2.3: claims 142 to 182
+- Matt Pocock's `domain-modeling` (+ `CONTEXT-FORMAT.md`, `ADR-FORMAT.md`): read
   in full, absorbed as a reference
 
-Renamed to GLOSSARY.md and GLOSSARY-MAP.md following mattpocock-skills 1.3.0.
+Renamed to GLOSSARY.md and GLOSSARY-MAP.md following Matt Pocock's skills 1.3.0.
 
 Verdicts: **K** kept inline · **G** kept in `../../references/vocab/grilling.md` ·
 **D** kept in `../../references/vocab/domain-modeling.md` · **T** kept in
@@ -60,7 +60,7 @@ A claim with no verdict is a build error.
 | (unnumbered) | X | superpowers 6.3.0 `spec-document-reviewer-prompt.md`: unused by the 6.3.0 SKILL.md and superseded upstream by the builder check; not carried |
 | 122 | V | The `visual-companion.md` guide and its 5 scripts (`server.cjs`, `helper.js`, `frame-template.html`, `start-server.sh`, `stop-server.sh`) are **copied verbatim**: they are working code, not prose to rewrite. `server.cjs` and `helper.js` are now generated from TypeScript in `src/skills/fx-brainstorm/scripts/` with the same behaviour, except one fix (task 06, superpowers 7.0.0): mockup content is inserted literally, so `$&` and `$'` survive. Ported from superpowers 7.0.2 and 7.1.0 (2026-12-17): `start-server.sh` refuses a value flag with no value; `helper.js` gives non-native choices keyboard access (role, tabindex, `aria-pressed`, Enter and Space); `frame-template.html` adds a focus outline and the `.card-image` layout. `stop-server.sh` stays verbatim. Added: the server is localhost-only and writes into the project; nothing is published |
 
-## mattpocock:grilling (123 to 141)
+## Matt Pocock's `grilling` (123 to 141)
 
 | Claims | Verdict | Note |
 |---|---|---|
@@ -75,7 +75,7 @@ A claim with no verdict is a build error.
 | 140 to 141 | K/G | Done when the frontier is empty; **do not act until the user confirms shared understanding** |
 |: | K/G | **Added:** the open-questions ledger. Neither source writes the frontier down, so a tangent silently buries unreached branches: the specific failure the user reported |
 
-## mattpocock:to-spec (142 to 182)
+## Matt Pocock's `to-spec` (142 to 182)
 
 | Claims | Verdict | Note |
 |---|---|---|
@@ -95,7 +95,7 @@ A claim with no verdict is a build error.
 | 181 to 182 | T | Out of Scope · Further Notes |
 |: | T | **Added:** `Glossary:` header line · a **Global Constraints** section (`fx-plan` copies it verbatim; `fx-review` hands it to reviewers as their attention lens) · an `Open Questions` section that must be empty at publication |
 
-## mattpocock:domain-modeling → `../../references/vocab/domain-modeling.md`
+## Matt Pocock's `domain-modeling` → `../../references/vocab/domain-modeling.md`
 
 | Content | Verdict |
 |---|---|

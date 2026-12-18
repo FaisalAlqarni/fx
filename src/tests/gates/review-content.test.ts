@@ -1,4 +1,4 @@
-// Checks absorbed from akkie76/code-review-skills into existing prompts.
+// Checks absorbed from code-review-skills into existing prompts.
 import * as assert from 'node:assert';
 import * as fs from 'fs';
 import * as path from 'path';

@@ -16,7 +16,7 @@ claimed all along while no such call existed.
 - Modify: `.claude-plugin/plugin.json`: declare both
 - Modify: `SURFACE.md`, design doc §1/§2: tier count 0 → 2
 
-**Source:** `~/.claude/plugins/cache/claude-plugins-official/mattpocock-skills/1.2.3/skills/engineering/{research,prototype}/`
+**Source:** `~/.claude/plugins/cache/claude-plugins-official/matt-pocock-skills/1.2.3/skills/engineering/{research,prototype}/`
 
 **Interfaces:**
 - Produces: `research`, `prototype` as selectable procedures

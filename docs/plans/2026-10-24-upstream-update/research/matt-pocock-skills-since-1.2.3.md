@@ -1,8 +1,8 @@
-# mattpocock-skills: releases after 1.2.3
+# Matt Pocock's skills: releases after 1.2.3
 
-Source: https://github.com/mattpocock/skills (confirmed by `repository` in `.claude-plugin/plugin.json`; plugin name `mattpocock-skills`, marketplace name `mattpocock`, `.claude-plugin/marketplace.json`). Cloned to /tmp/claude-1000/-development-advantage-backend/41c30690-f980-4e40-a682-fd0bcbf989cf/scratchpad/upstream/mattpocock-skills (HEAD 5beb35b, 2026-10-19). Nothing was executed from the clone.
+Source: Matt Pocock's skills repository (confirmed by `repository` in `.claude-plugin/plugin.json` and by its plugin and marketplace names in `.claude-plugin/marketplace.json`). Cloned to /tmp/claude-1000/-development-advantage-backend/41c30690-f980-4e40-a682-fd0bcbf989cf/scratchpad/upstream/Matt Pocock's skills (HEAD 5beb35b, 2026-10-19). Nothing was executed from the clone.
 
-How versions are marked: Changesets. `package.json` and `.claude-plugin/plugin.json` carry the same `version` (synced by `scripts/sync-plugin-version.mjs`), `CHANGELOG.md` has one section per version, and a "chore: version skills" commit makes each release. The only git tags are `v1.0.0` and `mattpocock-skills@1.0.0`, so later versions are identified by those commits.
+How versions are marked: Changesets. `package.json` and `.claude-plugin/plugin.json` carry the same `version` (synced by `scripts/sync-plugin-version.mjs`), `CHANGELOG.md` has one section per version, and a "chore: version skills" commit makes each release. The only git tags are `v1.0.0` and `Matt Pocock's skills@1.0.0`, so later versions are identified by those commits.
 
 Base (1.2.3): commit 30204e6, 2026-08-06, "chore: version skills"; plugin.json and package.json both read 1.2.3 there. Not in the local plugin cache (cache holds only fx, humanizer, oh-my-mermaid, ponytail), so 1.2.3 was read from git, not from the local install.
 

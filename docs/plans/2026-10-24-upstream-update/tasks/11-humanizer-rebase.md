@@ -23,7 +23,7 @@
 
 **Interfaces:**
 - Consumes: `PENDING` (task 02).
-- Source text: `git -C <humanizer clone> show v3.1.0:SKILL.md`, with the clone at `<SCRATCH>/upstream/humanizer`; if that path is gone, `git clone https://github.com/blader/humanizer <SCRATCH>/upstream/humanizer` and use tag `v3.1.0`. Read only.
+- Source text: `git -C <humanizer clone> show v3.1.0:SKILL.md`, with the clone at `<SCRATCH>/upstream/humanizer`; if that path is gone, a git clone of humanizer into `<SCRATCH>/upstream/humanizer` and use tag `v3.1.0`. Read only.
 
 **Seam:** the size gate, the preamble tests and the fixture-comparing gate tests.
 

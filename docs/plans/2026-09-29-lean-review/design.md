@@ -73,9 +73,9 @@ measured (§11).
 - R5. A built-in, conditional companion-tools line in the preamble,
   overridable per repo in `.fx.json`.
 - R6. fx-brainstorm gains a confidence check before approaches or design.
-- R7. Four review items from `akkie76/code-review-skills` go into existing
+- R7. Four review items from `code-review-skills` go into existing
   prompts.
-- R8. Content from `cloudflare/security-audit-skill`, `emil-design-eng` and
+- R8. Content from `security-audit-skill`, `emil-design-eng` and
   `better-ui` goes into existing lenses and a new stack reference. firecrawl,
   seo-audit and ai-seo are not adopted.
 - R9. README gets the measured data above, with method and caveats.

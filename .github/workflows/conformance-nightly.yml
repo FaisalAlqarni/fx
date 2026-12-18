@@ -46,10 +46,13 @@ jobs:
             install: npm install -g opencode-ai@1.18.25
           - harness: opencode
             install: npm install -g opencode-ai@1
+          # opencode 2.x is not on npm (opencode-ai@latest is a 1.x release), so
+          # both 2.x entries install a GitHub release tarball. 2.2.0 is the
+          # oldest 2.x release that still has downloadable assets.
           - harness: opencode-v2
-            install: npm install -g opencode-ai@2.0.18
+            install: curl -fsSL https://github.com/anomalyco/opencode/releases/download/v2.2.0/opencode-linux-x64.tar.gz | sudo tar -xz -C /usr/local/bin opencode
           - harness: opencode-v2
-            install: npm install -g opencode-ai@latest
+            install: curl -fsSL https://github.com/anomalyco/opencode/releases/latest/download/opencode-linux-x64.tar.gz | sudo tar -xz -C /usr/local/bin opencode
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:

@@ -12,7 +12,7 @@
 > Steps use `- [ ]` checkboxes.
 
 **Design:** `./design.md`
-**Goal:** bring fx up to superpowers 7.0.1, mattpocock-skills 1.3.1 plus master, and humanizer 3.1.0: every SKILL.md under the 20,000-byte compaction cut, the known contradictions fixed, the glossary renamed, the lanes improved and three new user-invoked commands, in five phases that each pass `scripts/check-all`.
+**Goal:** bring fx up to superpowers 7.0.1, Matt Pocock's skills 1.3.1 plus master, and humanizer 3.1.0: every SKILL.md under the 20,000-byte compaction cut, the known contradictions fixed, the glossary renamed, the lanes improved and three new user-invoked commands, in five phases that each pass `scripts/check-all`.
 **Architecture:** Phase 1 adds the size gate and moves whole sections out of the oversized skills into files beside them, so later phases have room to add text. Code changes (compile-brief, the brainstorm server, review-package, the glossary reader) are TypeScript under `src/` or bash scripts, each with a test in the existing gate suites; everything else is markdown the existing text gates check. New commands are `commands/*.md` turned into hidden skills by `scripts/gen-command-skills`.
 **Stack:** Markdown skills and references; TypeScript under `src/` built by `scripts/build` (esbuild) into committed JavaScript; Python and bash gate scripts; node assert-based tests.
 **Complexity:** High
@@ -23,7 +23,7 @@
 - MEDIUM: `tests/gates/release-version.test.js` runs last in every `test_scope` and in `check-all`, and fails any branch that changes shipped files without a version above main's 0.5.0: the 0.6.0 bump lands in task 01, not in Phase 5; task 23 only confirms it.
 - MEDIUM: fx-humanize stays over 20,000 bytes until task 11: the size gate carries a pending list that names it, and the gate fails the moment a listed file is under the limit, so the entry cannot outlive its fix.
 - MEDIUM: the glossary migration moves owner files: task 10 ships it as a script with a dry-run list and a scratch-repo test, follows the map's links, and never runs from a dispatched subagent.
-- MEDIUM: the upstream clones are not in the building session's scratchpad: tasks that copy upstream text clone the pinned commit into `<SCRATCH>/upstream` (superpowers 2ce8aa1, mattpocock-skills 5beb35b, humanizer tag v3.1.0).
+- MEDIUM: the upstream clones are not in the building session's scratchpad: tasks that copy upstream text clone the pinned commit into `<SCRATCH>/upstream` (superpowers 2ce8aa1, Matt Pocock's skills 5beb35b, humanizer tag v3.1.0).
 - MEDIUM: byte headroom is thin in fx-tdd (about 19,400 after task 15), fx-brainstorm (about 19,050 after task 20) and fx-implement (about 18,650 after task 17): each task states its expected size and names the section to move out if the measured size reaches its limit.
 - LOW: task 15 points fx-debug at `/fx:fx-retro`, which task 19 creates: the line names a command and breaks no gate; Phase 3 ships with that forward pointer.
 **Testing:** Unit: node assert tests beside the code (`compile-brief.test`, `brainstorm-server.test`, `review-package.test`, `glossary.test`, `glossary-migrate.test`) · Integration: the `check-all` gate suite (size, paths, prose, reference leaves, manifest, return contracts, ledger lines, preamble and hook fixtures) · E2E: the live lane-triggering bench and the pressure fixtures, run only on request, never in `check-all`.

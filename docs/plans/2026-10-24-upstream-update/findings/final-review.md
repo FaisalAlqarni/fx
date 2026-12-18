@@ -44,7 +44,7 @@ Park-and-continue writes `Task <NN>: parked: needs you: ...` and leaves the step
 
 ### Minor (Nice to Have)
 
-- **M1.** `skills/fx-humanize/COVERAGE.md:3`: "Renamed to GLOSSARY.md and GLOSSARY-MAP.md following mattpocock-skills 1.3.0." Humanizer has no glossary; the line came from task 10's Files list (a plan error) and is false in this file. Delete it.
+- **M1.** `skills/fx-humanize/COVERAGE.md:3`: "Renamed to GLOSSARY.md and GLOSSARY-MAP.md following Matt Pocock's skills 1.3.0." Humanizer has no glossary; the line came from task 10's Files list (a plan error) and is false in this file. Delete it.
 - **M2.** `commands/fx-retro.md:9-11`: "the ledger in `.fx/<slug>/`". The ledger is `docs/plans/<slug>/state.md` (`.fx/` holds briefs and reports). The Read list at `:17` has it right; fix the argument line.
 - **M3.** `commands/fx-retro.md:20`: `node <fx root>/scripts/build-cost`; `<fx root>` is defined nowhere in the command, and the task 19 ruling assumed the command already resolves one. Use the form `references/cost.md:3` uses: `node <skill base directory>/../../scripts/build-cost`.
 - **M4.** `commands/fx-pr.md:22-40`: the draft's four headings are written as live `##` headings of the command, so the following `## Output` reads as a fifth draft section. Put the template in a fenced block.

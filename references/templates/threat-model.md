@@ -2,7 +2,7 @@
 
 Optional. Read by `fx-setup` (round 2) and by the `fx-lens-security` lens.
 The idea comes from the owner-written threat-model file in
-cloudflare/security-audit-skill (`skills/security-audit/THREAT-MODEL.md`).
+security-audit-skill (`skills/security-audit/THREAT-MODEL.md`).
 
 ## The question
 
