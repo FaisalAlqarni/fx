@@ -118,8 +118,12 @@ const INTRO = 'The single canonical preamble. Injected into every session **and 
       assert.strictEqual((text.match(/^- Ruling: r\d+ /gm) || []).length, 10, `${harness}: the worst fixture renders 10 rulings`);
       assert.ok(text.includes('### Standing rulings recorded in this repository'), `${harness}: the rulings block renders`);
       assert.ok(text.length < 9000, `${harness}: worst-case render is ${text.length} chars, must be under 9,000`);
-      const alone = render({ harness, cwd: empty });
-      assert.ok(alone.length < 3700, `${harness}: the bootstrap alone is ${alone.length} chars, must be under 3,700`);
+      // The Codex render names fx's checkout path twice (the lane file paths),
+      // so the bootstrap is measured with that path as a fixed placeholder: a
+      // budget for the text fx writes, whatever directory fx is cloned into.
+      // The 9,000 worst case above keeps the real path: that limit is the hook's.
+      const alone = render({ harness, cwd: empty }).replaceAll(path.resolve(__dirname, '..'), '<fx>');
+      assert.ok(alone.length < 3700, `${harness}: the bootstrap alone is ${alone.length} chars with the checkout path as <fx>, must be under 3,700`);
       assert.strictEqual((text.match(/^## .*$/m) || [''])[0], '## Invoking a lane is not optional',
         `${harness}: the opening imperative is the first section`);
       assert.ok(text.startsWith(`# fx\n\n${INTRO}\n\n---\n\n## Invoking a lane is not optional\n`),
