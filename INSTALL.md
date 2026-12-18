@@ -4,7 +4,10 @@ fx runs on four harnesses: Claude Code, Codex, opencode 1.x and opencode 2.x.
 Each install is independent: none needs another harness present.
 
 Tested on Claude Code 2.1, Codex CLI 0.155 and 0.164, opencode 1.18 and 1.19,
-and opencode 2.0 and 2.1.
+and opencode 2.0 and 2.1, which can no longer be downloaded. opencode 2.x is
+not on npm: the nightly conformance run installs it from its GitHub releases,
+at 2.2.0 (the oldest 2.x release still downloadable) and at the latest release.
+The free conformance rows pass on 2.1.4, 2.2.0 and 2.6.4.
 
 - [Claude Code](#claude-code)
 - [Codex](#codex)
