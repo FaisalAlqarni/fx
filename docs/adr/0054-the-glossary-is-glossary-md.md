@@ -4,7 +4,7 @@ Status: accepted, 2026-10-25.
 
 ## Context
 
-mattpocock-skills 1.3.0 renamed CONTEXT.md and CONTEXT-MAP.md to GLOSSARY.md and GLOSSARY-MAP.md. fx followed upstream, but the owner's repositories already hold CONTEXT.md files, and a rename done without asking would change files nobody expected to change. ADR 0016 describes the original CONTEXT.md design and stays as history.
+Matt Pocock's skills 1.3.0 renamed CONTEXT.md and CONTEXT-MAP.md to GLOSSARY.md and GLOSSARY-MAP.md. fx followed upstream, but the owner's repositories already hold CONTEXT.md files, and a rename done without asking would change files nobody expected to change. ADR 0016 describes the original CONTEXT.md design and stays as history.
 
 ## Decision
 

@@ -21,7 +21,7 @@ real: until it passes, fx is a directory of markdown.
 files: the whole task is behavioural.
 
 **Risks:**
-- **Ordering.** Remove mattpocock, humanizer and `ui-ux-pro-max` from
+- **Ordering.** Remove Matt Pocock's skills, humanizer and `ui-ux-pro-max` from
   `~/.agents/skills` **only after** fx is installed for opencode. Doing it first
   leaves opencode with neither. This sequencing has been recorded since Section 1.
 - **The second pool.** `~/.agents/skills/` is a separate tree Claude Code cannot

@@ -27,7 +27,7 @@ change.
 
 **No SEO or marketing audit.** Half of a useful SEO audit is marketing
 strategy, and the rest needs a live site and search-console access that fx
-lanes do not have. `seo-audit` (coreyhaines31/marketingskills) can be
+lanes do not have. `seo-audit` (marketingskills) can be
 installed beside fx; its triggers do not contest a lane. `ai-seo` was
 rejected outright: its claims are vendor anecdotes and it changes monthly.
 

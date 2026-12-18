@@ -9,7 +9,7 @@
 - **Park, don't block.** One of the four stop conditions no longer stops the build: the controller parks that task with a `needs you` line, never runs the destructive or security-related step, and continues with tasks the parked one does not block. The completion report lists every needs-you item.
 - **Completion menu.** Three options: merge locally, push and open a PR, or leave as is. Discard is never offered; it happens only when the owner asks for it, after the controller lists the branch, its commits and the worktree path, and the owner types the word `discard`.
 - **Finishing reference.** New `references/finishing.md`, read only after the owner answers: upstream finishing-a-development-branch steps 2, 3, 5 and 6 and its rationalization table, with two fx edits: no `git pull` or push unless the owner chose it, and nothing removed with `--force`.
-- **Parallel implementers.** New `references/parallel.md`, read only when `.fx.json` sets `isolated_test_execution: true`: mattpocock implement-spec steps 4 to 6 and 9, keeping per-task review (the review range is the implementer branch's BASE..HEAD before merge), merges serial through one merger, the ledger written only by the controller, and never `git stash`.
+- **Parallel implementers.** New `references/parallel.md`, read only when `.fx.json` sets `isolated_test_execution: true`: Matt Pocock's skills implement-spec steps 4 to 6 and 9, keeping per-task review (the review range is the implementer branch's BASE..HEAD before merge), merges serial through one merger, the ledger written only by the controller, and never `git stash`.
 The status block and the park procedure live in a new `references/status.md`; SKILL.md gains only one pointer line and a one-sentence change to the stop list, so the inline growth stays near 450 bytes. Phase 3 closes with `scripts/check-all`.
 
 **Design:** Phase 3: Implement
@@ -31,7 +31,7 @@ The status block and the park procedure live in a new `references/status.md`; SK
   `Left: <NN, NN> or none`
   `Needs you: <NN: what unblocks it; ...> or none`
 - Produces: the menu, three numbered options `1. Merge it into <base branch> locally`, `2. Push the branch and open a pull request`, `3. Leave it as it is, I will handle it`. Task 18 edits `finishing.md` (option 2 points at `/fx:fx-pr`); task 19 adds one line to the completion report in `completion.md`.
-- Upstream sources, read only: `<SCRATCH>/upstream/superpowers/skills/finishing-a-development-branch/SKILL.md` and `.../upstream/mattpocock-skills/skills/engineering/implement-spec/SKILL.md`; if gone, re-clone at superpowers `2ce8aa1` and mattpocock-skills `5beb35b` into `<SCRATCH>/upstream`.
+- Upstream sources, read only: `<SCRATCH>/upstream/superpowers/skills/finishing-a-development-branch/SKILL.md` and `.../upstream/matt-pocock-skills/skills/engineering/implement-spec/SKILL.md`; if gone, re-clone at superpowers `2ce8aa1` and Matt Pocock's skills `5beb35b` into `<SCRATCH>/upstream`.
 
 **Seam:** `ledger-lines.test.js` and the size and path gates.
 

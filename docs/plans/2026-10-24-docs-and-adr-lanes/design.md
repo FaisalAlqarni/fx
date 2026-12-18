@@ -212,7 +212,7 @@ None. Every question below was settled with the owner in interview rounds R0 to 
 - [x] What the docs step does after fx-implement → update the docs the branch's changes affect, check every claim in them against the code, list docs elsewhere that now look stale, and write a new doc when the change adds something no doc covers (new engine, subsystem, public flow, command, integration), asking the owner only what the code cannot answer. Full system documentation only on request or the first time on a repo. (R1)
 - [x] Source of truth → an evidence model in the system-flow style; Markdown is always generated from it, HTML on request from the same model and the shared template. (R1)
 - [x] Issues and triage → committed under `docs/issues/`. Temporary and test material goes to `.fx/` (git-ignored); `.scratch/` is retired. advantage-backend's `.scratch/` issues move to `docs/issues/`. (R1)
-- [x] Order → the upstream update (superpowers, mattpocock-skills, humanizer) ships first. (R1)
+- [x] Order → the upstream update (superpowers, Matt Pocock's skills, humanizer) ships first. (R1)
 - [x] Diagrams → chosen per diagram, never one setting per repo (R2): archify for detailed, interactive or many-level diagrams; animated SVG for small flows that need motion; static SVG for the cheapest sketch. fx states its pick and reason in one line; the owner can set a level for the whole run (cheap, fast, detailed); fx asks first only when a run would be expensive (many archify renders). No archify installed: SVG only.
 - [x] ADR lane → a new lane, required, used across all systems. (owner, R0)
 - [x] fbrain boundary → repo docs stay in the repo; cross-project decisions, status and lessons go to fbrain through `fbrain propose`, never copies of docs. (confirmed R3)

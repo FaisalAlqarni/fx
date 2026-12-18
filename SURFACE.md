@@ -338,8 +338,8 @@ Control apply to nothing. Content backed up to `/tmp/planetscale-content-backup.
 `fx-review` on *"changed code needs checking"*. Different conditions. That
 separation only exists because the descriptions were rewritten as trigger lists.
 
-**Deferred: mirror the uninstall in `~/.agents/skills`:** the 19+ mattpocock
-skills, `humanizer` and `ui-ux-pro-max` live there too. Uninstalling the Claude
+**Deferred: mirror the uninstall in `~/.agents/skills`:** the 19+ skills from
+Matt Pocock's skills, `humanizer` and `ui-ux-pro-max` live there too. Uninstalling the Claude
 Code plugins does **not** remove them, so **in opencode the selection contest
 fx exists to end stays live.** Delete them there **only once fx is installed for
 opencode**: doing it now would leave opencode with neither.
@@ -377,7 +377,7 @@ and Sep 2026.
 `context7` · `figma` · `chrome-devtools-mcp` · `playwright` · `ruby-lsp` ·
 `security-guidance` · `claude-md-management` · `claude-code-setup`
 
-**Uninstalled:** `ecc` · `superpowers` · `mattpocock-skills` ·
+**Uninstalled:** `ecc` · `superpowers` · Matt Pocock's skills ·
 `humanizer` · `frontend-design` · `code-simplifier` · `sp-ecc` · `soe` ·
 `kotlin-lsp` · **`impeccable`** · `ui-ux-pro-max` *(pending: `docs/adr/0012` "Still undecided"; its corpus may
 still be absorbed before removal)*

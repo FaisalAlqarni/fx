@@ -1,6 +1,6 @@
 # fx: design
 
-One personal plugin replacing superpowers, mattpocock-skills, ecc, ponytail and
+One personal plugin replacing superpowers, Matt Pocock's skills, ecc, ponytail and
 humanizer.
 
 **Status:** all five sections approved 2026-09-01. Self-reviewed (§ Review).
@@ -125,7 +125,7 @@ nothing.**
 
 ### Procedures: 2 built
 
-`research` and `prototype` are copied verbatim from the upstream mattpocock
+`research` and `prototype` are copied verbatim from the upstream Matt Pocock's skills
 plugin. The bodies are untouched; only the `description` frontmatter is
 rewritten into a trigger list, since an upstream description summarises what a
 skill *does* and would put the procedure into a selection contest with a lane.
@@ -427,7 +427,7 @@ template), 1 agent, 1 command, 69 guard assertions, longest lane 481 lines
 **b. The Procedures tier was described but empty.** §1 declared a tier of 2;
 §2 never listed it; neither file exists; and **no lane references either one**: `fx-brainstorm` does not call `prototype`, contradicting `SURFACE.md`'s claim
 that it does. Both documents now say so. **Decided 2026-09-01: copy and wire.** Copy both verbatim from the installed
-mattpocock plugin, add the one `research` paragraph, and wire `prototype` into
+Matt Pocock's skills plugin, add the one `research` paragraph, and wire `prototype` into
 `fx-brainstorm` §4 so the claim becomes true.
 
 **c. "Every reference is a leaf: verified" was false, and had been since

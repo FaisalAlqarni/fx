@@ -10,7 +10,7 @@ argument-hint: "[next-session-purpose]"
 write it. What the next session is *for* decides what to keep, and without it
 you will summarise the whole conversation instead of the part that matters.
 
-Adapted from `mattpocock-skills`' `handoff`, with one change that is the whole
+Adapted from the `handoff` skill in Matt Pocock's skills, with one change that is the whole
 point of it here: **the output is printed for copying, not saved to a file.**
 A file helps a session that can read this filesystem. The reason to hand off by
 hand is usually that the next one cannot.

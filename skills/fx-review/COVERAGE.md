@@ -1,7 +1,7 @@
 # Coverage: fx-review
 
 Sources:
-- `mattpocock:code-review` @ 1.2.3: claims 1 to 66
+- Matt Pocock's `code-review` @ 1.2.3: claims 1 to 66
 - `superpowers:requesting-code-review` @ 6.3.0: claims 67 to 98
   (+ its `code-reviewer.md` template, read in full)
 - `superpowers:receiving-code-review` @ 6.3.0: claims 99 to 183
@@ -14,7 +14,7 @@ A claim with no verdict is a build error.
 
 ---
 
-## mattpocock:code-review (1 to 66)
+## Matt Pocock's `code-review` (1 to 66)
 
 | Claims | Verdict | Note |
 |---|---|---|

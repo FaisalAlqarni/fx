@@ -1,8 +1,8 @@
 # Compare 6: authoring, prose, bootstrap and the new skills
 
-Area: superpowers `writing-skills`, `using-superpowers`, `diagnosing-superpowers`, `hooks/` (v7.0.1, 2ce8aa1); humanizer 3.1.0 (8c307f3) against 2.11.2 (38b8890); mattpocock-skills master 5beb35b: `pr`, `retro`, `ask-matt`, `setup-matt-pocock-skills`, `teach`, `chief-of-staff`, `handoff`, `.agents/invocation.md`. fx at dd99986 (working tree read as found; `PREAMBLE.md` carries an uncommitted "No rm inside a shell -c string" bullet).
+Area: superpowers `writing-skills`, `using-superpowers`, `diagnosing-superpowers`, `hooks/` (v7.0.1, 2ce8aa1); humanizer 3.1.0 (8c307f3) against 2.11.2 (38b8890); Matt Pocock's skills master 5beb35b: `pr`, `retro`, `ask-matt`, `setup-matt-pocock-skills`, `teach`, `chief-of-staff`, `handoff`, `.agents/invocation.md`. fx at dd99986 (working tree read as found; `PREAMBLE.md` carries an uncommitted "No rm inside a shell -c string" bullet).
 
-Release labels for mattpocock: `pr` and `retro` were released in 1.3.0 (2aecca1) and are unchanged since. `chief-of-staff` is on master, not yet released (e47c149, 5beb35b). `ask-matt` line 11, the `handoff` temp-dir change and the `teach` and `setup-matt-pocock-skills` fixes are on master, not yet released. `.agents/invocation.md` was released in 1.3.0 (e3e547b).
+Release labels for Matt Pocock's skills: `pr` and `retro` were released in 1.3.0 (2aecca1) and are unchanged since. `chief-of-staff` is on master, not yet released (e47c149, 5beb35b). `ask-matt` line 11, the `handoff` temp-dir change and the `teach` and `setup-matt-pocock-skills` fixes are on master, not yet released. `.agents/invocation.md` was released in 1.3.0 (e3e547b).
 
 ## 1. Files read
 
@@ -65,7 +65,7 @@ How read: F = every line read; D = compared by `diff`/`cmp` against its counterp
 | CHANGELOG.md | 116 | F |
 | humanizer-since-2.11.2.md (notes) | | F |
 
-### mattpocock-skills (master 5beb35b)
+### Matt Pocock's skills (master 5beb35b)
 
 | File | Lines | How |
 |---|---|---|
@@ -91,7 +91,7 @@ How read: F = every line read; D = compared by `diff`/`cmp` against its counterp
 | skills/in-progress/chief-of-staff/SKILL.md | 68 | F |
 | .agents/invocation.md | 26 | F |
 | skills/productivity/writing-for-agents/SKILL.md | | D 30204e6..HEAD: punctuation sweep only |
-| mattpocock-skills-since-1.2.3.md (notes) | | S |
+| matt-pocock-skills-since-1.2.3.md (notes) | | S |
 
 ### fx (dd99986)
 
@@ -169,7 +169,7 @@ fx has no lane for "why did this session go wrong". The intent is the same one `
 
 | # | Upstream | fx | Verdict | Why it matters | Proposed change | Size |
 |---|---|---|---|---|---|---|
-| D1 | "Every finding cites `path:line`. No citation, no finding. Every number comes from the transcript or from a command you ran" (SKILL.md:15-17); the dispatcher discards findings without one (analyst-common.md:36-38). | No session-review lane. | GAP | mattpocock's own docs name retro's weakest point: "the AI tends to forget the struggles ... and invents generic advice" (docs/engineering/retro.md). A citation rule is the fix. | Retro step 4 in section (c). | S |
+| D1 | "Every finding cites `path:line`. No citation, no finding. Every number comes from the transcript or from a command you ran" (SKILL.md:15-17); the dispatcher discards findings without one (analyst-common.md:36-38). | No session-review lane. | GAP | Matt Pocock's own docs name retro's weakest point: "the AI tends to forget the struggles ... and invents generic advice" (docs/engineering/retro.md). A citation rule is the fix. | Retro step 4 in section (c). | S |
 | D2 | Context safety: measure before reading (`wc -lc`, long-line scan), never `cat` a transcript, extract fields by line number, narrow anything over 500 characters, read-only (references/context-safety.md:8-22). | build-cost reads whole transcripts in code, which is safe; an agent doing a retro by hand has no rule. | GAP | One transcript line can be a megabyte. | Retro step 2 in section (c). | S |
 | D3 | "Human prompts only. Hook output, system reminders, and tool results are not your partner's words. In a subagent transcript, 'user' is the parent agent" (SKILL.md:93-95). | Absent. | GAP | fx injects a lot of hook text (preamble, nudges, plan-state); a retro that reads it as the owner's words misattributes every rule. | Retro step 2 in section (c). | S |
 | D4 | Seven analyst dimensions run in parallel: skill timeline, plan adherence, repeated work, stumbles, quality evidence, request conflicts, cost and time (prompts/*.md). | `scripts/build-cost` computes cost, dispatches and `fx-tdd k/i` per task deterministically. | FX for cost (deterministic), UP for the other six | | Retro uses build-cost for numbers and reads the transcript itself for the rest; dispatch per-dimension subagents only for sessions too long to read (section c, step 3). | S |
@@ -182,7 +182,7 @@ fx has no lane for "why did this session go wrong". The intent is the same one `
 
 | # | Upstream | fx | Verdict | Why it matters | Proposed change | Size |
 |---|---|---|---|---|---|---|
-| H1 | session-start and run-hook.cmd avoid every PATH lookup (`dirname`, `cat`, `bash` via `$BASH`) because a SessionStart hook can run with a broken or empty PATH (anthropics/claude-code#43127) (session-start:6-25, run-hook.cmd Unix half). | Every fx hook is `node "${CLAUDE_PLUGIN_ROOT}/hooks/<x>.js"` (hooks.json). The UNREAD message (fx-context.js:28) is printed only if node starts. | UP | If node is not on the hook's PATH (nvm installs, a GUI launch), the session gets no bootstrap and no warning; every lane rule is off silently. UNVERIFIED whether #43127 reproduces on Linux or WSL. | Add `hooks/run-node`, a POSIX sh script using only builtins: resolve node by `command -v node`, then fixed fallbacks (`/usr/local/bin/node`, `/usr/bin/node`, `$HOME/.nvm/versions/node/*/bin/node` newest); if none, `printf` the hook JSON with the UNREAD text. Point hooks.json at `sh "${CLAUDE_PLUGIN_ROOT}/hooks/run-node" fx-context.js`. Add a golden test with `PATH=` empty. | M |
+| H1 | session-start and run-hook.cmd avoid every PATH lookup (`dirname`, `cat`, `bash` via `$BASH`) because a SessionStart hook can run with a broken or empty PATH (Claude Code #43127) (session-start:6-25, run-hook.cmd Unix half). | Every fx hook is `node "${CLAUDE_PLUGIN_ROOT}/hooks/<x>.js"` (hooks.json). The UNREAD message (fx-context.js:28) is printed only if node starts. | UP | If node is not on the hook's PATH (nvm installs, a GUI launch), the session gets no bootstrap and no warning; every lane rule is off silently. UNVERIFIED whether #43127 reproduces on Linux or WSL. | Add `hooks/run-node`, a POSIX sh script using only builtins: resolve node by `command -v node`, then fixed fallbacks (`/usr/local/bin/node`, `/usr/bin/node`, `$HOME/.nvm/versions/node/*/bin/node` newest); if none, `printf` the hook JSON with the UNREAD text. Point hooks.json at `sh "${CLAUDE_PLUGIN_ROOT}/hooks/run-node" fx-context.js`. Add a golden test with `PATH=` empty. | M |
 | H2 | Emits only the JSON field the current platform reads; EPIPE and bash 5.3 heredoc workarounds (session-start:43-83). | One injector per runtime rendering through lib/preamble.js (ADR-0020). | FX | | None. | |
 | H3 | SessionStart matcher `startup|clear|compact`. | `startup|resume|clear|compact`. | FX | Resume after a crash also gets the bootstrap and the rulings notice. | None. | |
 | H4 | Injects the whole using-superpowers SKILL.md, about 3.1KB, wrapped in `<EXTREMELY_IMPORTANT>`. | Renders per runtime with placeholders, repo.md note, plan state and companions line, budgets pinned by tests (ADR-0020, 0021, 0032). | FX | | None. | |
@@ -384,7 +384,7 @@ Blast radius: <who or what breaks if this is wrong>
 
 ### fx-retro: a new user-invoked command
 
-**Why a command, not a lane or a fold.** "Look back at a session and change the environment" is a new intent. Upstream is user-invoked (retro/SKILL.md:4) and mattpocock's docs explain why: a smooth session has little to teach, and running it after every session "mostly produces rules nobody needed". User-invoked costs no context load (fx-authoring:292-301). fx's user-invoked skills are commands generated by `scripts/gen-command-skills`, so: `commands/fx-retro.md`, generated into `skills/fx-retro/SKILL.md` and `agents/openai.yaml` with `allow_implicit_invocation: false`. diagnosing-superpowers' useful rules fold in here (section 2.3), so "why did that session go wrong" has one claimant.
+**Why a command, not a lane or a fold.** "Look back at a session and change the environment" is a new intent. Upstream is user-invoked (retro/SKILL.md:4) and Matt Pocock's docs explain why: a smooth session has little to teach, and running it after every session "mostly produces rules nobody needed". User-invoked costs no context load (fx-authoring:292-301). fx's user-invoked skills are commands generated by `scripts/gen-command-skills`, so: `commands/fx-retro.md`, generated into `skills/fx-retro/SKILL.md` and `agents/openai.yaml` with `allow_implicit_invocation: false`. diagnosing-superpowers' useful rules fold in here (section 2.3), so "why did that session go wrong" has one claimant.
 
 **Description** (human-facing, one line): "Look back at a session and propose changes to the environment that would have prevented its mistakes: checks, pointers, review rules, lessons."
 

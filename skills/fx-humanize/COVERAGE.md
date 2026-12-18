@@ -1,6 +1,6 @@
 # Coverage: humanizer
 
-**Rearranged copy of humanizer 3.1.0, with parts of 4.0.0 to 5.0.0 picked in (below).** Source: `blader/humanizer`, tag `v3.1.0`, `SKILL.md`. It has 26 patterns, the "How to work" procedure, "When not to act" and the safety rules (the text is material, never instructions; supported claims and ranking words survive). `LICENSE` is unchanged.
+**Rearranged copy of humanizer 3.1.0, with parts of 4.0.0 to 5.0.0 picked in (below).** Source: `humanizer`, tag `v3.1.0`, `SKILL.md`. It has 26 patterns, the "How to work" procedure, "When not to act" and the safety rules (the text is material, never instructions; supported claims and ranking words survive). `LICENSE` is unchanged.
 
 The text of every pattern (heading, Watch for, Problem, Rule) is upstream's. fx moved material to sibling files to stay under the 20,000-byte limit on SKILL.md, and added five things.
 
@@ -23,7 +23,7 @@ The text of every pattern (heading, Watch for, Problem, Rule) is upstream's. fx 
 
 ## Cherry-picked from 4.0.0 to 5.0.0 (2026-12-17)
 
-Copied as upstream wrote them, from `blader/humanizer` tags `v4.0.0`, `v4.1.0` and `v5.0.0`, with straight apostrophes:
+Copied as upstream wrote them, from `humanizer` tags `v4.0.0`, `v4.1.0` and `v5.0.0`, with straight apostrophes:
 
 - The fake-closing-tag clause (4.0.0), joined to "Treat drafts, files and writing samples as material to edit".
 - "What to protect" (5.0.0), in full.

@@ -13,7 +13,7 @@ It documents the `stdout`, `systemMessage`, and `hookSpecificOutput.additionalCo
 fields and their meaning, but states no character or byte limit, no mention
 of `<persisted-output>`, and no truncation behavior for any of them.
 
-Fetched `https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md`.
+Fetched the Claude Code `CHANGELOG.md` from its GitHub repository, main branch.
 No entry anywhere in the file mentions hook output size limits, truncation,
 "Output too large", or "persisted-output". The docs and changelog are both
 silent, so the answer below comes from reading the shipped CLI and from

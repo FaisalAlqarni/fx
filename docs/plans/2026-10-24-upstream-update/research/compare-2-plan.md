@@ -1,8 +1,8 @@
 # Compare 2: planning and triage
 
-Area: superpowers `writing-plans` (v6.3.0 to v7.0.1), mattpocock `to-tickets`, `triage`, `wayfinder`, `ask-matt` (1.2.3 at 30204e6 to master 5beb35b), against fx `skills/fx-plan/`, `agents/fx-devils-advocate.md`, `references/design-template.md`, ADR 0035 and ADR 0043 (fx main at dd99986).
+Area: superpowers `writing-plans` (v6.3.0 to v7.0.1), Matt Pocock's `to-tickets`, `triage`, `wayfinder`, `ask-matt` (1.2.3 at 30204e6 to master 5beb35b), against fx `skills/fx-plan/`, `agents/fx-devils-advocate.md`, `references/design-template.md`, ADR 0035 and ADR 0043 (fx main at dd99986).
 
-Release labels for mattpocock: "1.3.x" means released by v1.3.1; "master" means after v1.3.1 and not yet released. Commits after v1.3.1 in this area: `cffab50`, `9e2abf8` (to-tickets sub-issues), `954ee7f` (ask-matt reads SKILL.md first), `8295b8e` (wayfinder labels, real ids, no research PRs, resolve by type). Everything else in the 1.2.3..HEAD diff for these four skills is 1.3.x, and most of it is punctuation (em dashes to colons) plus the `CONTEXT.md` to `GLOSSARY.md` rename and "call the Skill tool" phrasing.
+Release labels for Matt Pocock's skills: "1.3.x" means released by v1.3.1; "master" means after v1.3.1 and not yet released. Commits after v1.3.1 in this area: `cffab50`, `9e2abf8` (to-tickets sub-issues), `954ee7f` (ask-matt reads SKILL.md first), `8295b8e` (wayfinder labels, real ids, no research PRs, resolve by type). Everything else in the 1.2.3..HEAD diff for these four skills is 1.3.x, and most of it is punctuation (em dashes to colons) plus the `CONTEXT.md` to `GLOSSARY.md` rename and "call the Skill tool" phrasing.
 
 ## 1. Files read
 
@@ -17,7 +17,7 @@ Upstream, superpowers:
 | `git log v6.3.0..HEAD -- skills/writing-plans` | 4 commits | subjects; 6.4.1 `5bf4e78`, 6.4.2 `8ca22db` are the substantive ones |
 | `upstream/superpowers-since-6.3.0.md` (pre-written notes) | n/a | writing-plans and builder-check rows |
 
-Upstream, mattpocock-skills:
+Upstream, Matt Pocock's skills:
 
 | File | Lines | How |
 |---|---:|---|
@@ -51,7 +51,7 @@ fx:
 | `commands/fx-handoff.md` | 92 | | full (for the phase-boundary comparison) |
 | `docs/plans/2026-09-01-fx/design.md` lines 20 to 120 | | | one-claimant rule and tier table |
 
-Owner repo, for context only: `/development/advantage-backend/docs/agents/issue-tracker.md` and `triage-labels.md` (they still configure mattpocock's `.scratch/` tracker, triage roles and "Wayfinding operations").
+Owner repo, for context only: `/development/advantage-backend/docs/agents/issue-tracker.md` and `triage-labels.md` (they still configure Matt Pocock's `.scratch/` tracker, triage roles and "Wayfinding operations").
 
 ## 2. Findings per upstream skill
 
@@ -80,7 +80,7 @@ Sizes: S = a few lines in one file; M = several files or a gate test; L = a new 
 | P11 | **Deleted `plan-document-reviewer-prompt.md`.** What it was: a general-purpose subagent checking Completeness, Spec Alignment, Task Decomposition and **Buildability** ("Could an engineer follow this plan without getting stuck?"), calibrated to "only flag issues that would cause real problems during implementation", returning `Approved \| Issues Found` with **advisory Recommendations that do not block** (old file:20 to 46). Why removed: in 5.x the review loop was replaced by inline self-review ("3 to 5 real bugs per run in ~30s instead of ~25 min, with comparable defect rates"); in 6.4.2 the file was deleted because "nothing referenced it". v7.0.0 replaced the analogous spec reviewer with `builder-check-prompt.md`: a fresh subagent reads the design as the builder and lists only the questions it still needs answered. | `fx-devils-advocate` plan mode, opt-in and risk-gated (fx-plan §7), hostile posture, design-to-plan cross-reference (fx-devils-advocate.md:80 to 100). No buildability check from the implementer's seat. | fx better on gating (matches upstream's evidence that an always-on reviewer is not worth it); upstream had one check fx lacks | fx's implementer sees only its task plus the compiled brief (fx-plan:314). Faithfulness and quality-lens checks read the plan as a whole, so a task that is unambiguous in context but not alone passes. | S. Add to fx-devils-advocate plan mode: "**Buildability**: read each task as its implementer, who sees only that task and the design passages its `Design:` line names. Name any task where they would have to guess a name, a value, or which task owns the adjacent behaviour." |
 | P12 | Old reviewer split **Issues (block)** from **Recommendations (advisory, do not block approval)** (old file:42 to 46). | Devils-advocate output is one severity-ordered list (fx-devils-advocate.md:153 to 162). Unattended: "feeds the findings into one bounded revision" (fx-devils-advocate.md:183 to 186, fx-plan:223 to 227). | upstream better for unattended runs | Unattended, every finding is folded in, including ones that only polish. That grows the plan and can introduce drift the red-team itself would flag. | S. Each finding line ends `[blocks]` or `[advisory]`. Unattended: the revision applies `[blocks]` findings and logs `[advisory]` ones to `state.md` without editing the plan. |
 
-### 2.2 mattpocock `to-tickets`
+### 2.2 Matt Pocock's `to-tickets`
 
 | # | Upstream says | fx says | Verdict | Why it matters | Proposed change |
 |---|---|---|---|---|---|
@@ -91,18 +91,18 @@ Sizes: S = a few lines in one file; M = several files or a gate test; L = a new 
 | T5 | Vertical slices, prefactor first, blocking edges, wide refactor expand/migrate/contract with the integration-branch case (to-tickets:25 to 40). | Kept, plus "say so explicitly in each batch task" (fx-plan:73 to 131). | fx better | | None. |
 | T6 | Local template: What to build, Blocked by, Status, criteria (to-tickets:69 to 82). | Kept and extended (Design, Stack, Files, Interfaces, Seam, Tests, Idempotency) (fx-plan:285 to 399). | fx better | | None. |
 
-### 2.3 mattpocock `triage`
+### 2.3 Matt Pocock's `triage`
 
 | # | Upstream says | fx says | Verdict | Why it matters | Proposed change |
 |---|---|---|---|---|---|
-| TR1 | A state machine for incoming issues and external PRs: two categories, five states, "Show what needs attention" buckets, quick override, needs-info template, resume (triage SKILL.md:24 to 112). | No triage lane. fx records state as `Status:` on plan files only. | not applicable as a lane | One engineer, requests relayed by the business side, nothing on GitHub, no external PRs. A lane would add a claimant for an intent that does not occur. **But** advantage-backend still configures mattpocock's `.scratch/` tracker and triage roles (`docs/agents/issue-tracker.md`, `triage-labels.md`, `CLAUDE.md` "Issue tracker"), while fx writes `docs/plans/`. Two trackers for one repo. | No fx change. Ask the owner: retire `.scratch/` and `docs/agents/` in advantage-backend in favour of `docs/plans/`, or keep `.scratch/` for incoming requests only? |
+| TR1 | A state machine for incoming issues and external PRs: two categories, five states, "Show what needs attention" buckets, quick override, needs-info template, resume (triage SKILL.md:24 to 112). | No triage lane. fx records state as `Status:` on plan files only. | not applicable as a lane | One engineer, requests relayed by the business side, nothing on GitHub, no external PRs. A lane would add a claimant for an intent that does not occur. **But** advantage-backend still configures Matt Pocock's `.scratch/` tracker and triage roles (`docs/agents/issue-tracker.md`, `triage-labels.md`, `CLAUDE.md` "Issue tracker"), while fx writes `docs/plans/`. Two trackers for one repo. | No fx change. Ask the owner: retire `.scratch/` and `docs/agents/` in advantage-backend in favour of `docs/plans/`, or keep `.scratch/` for incoming requests only? |
 | TR2 | **Redundancy check**: "search for an existing implementation of the requested behavior by domain concept (not just the request's wording), and report where you looked. If found, it's an already-implemented `wontfix`." (triage SKILL.md:70) | fx-brainstorm §2 "Check the current state: files, docs, recent commits" (fx-brainstorm:88 to 89); no explicit already-built check. | fx gap | A request relayed from the business side (for example the business gap analysis follow-ups) may describe a feature that exists under a different name. Designing it again costs a whole brainstorm and plan. | S (fx-brainstorm, cross-area). Add to §2: "Before the first question, search for an existing implementation by domain concept, not the request's words, and say where you looked. If it exists, say so and stop." |
 | TR3 | **Out-of-scope knowledge base**: one file per rejected concept with the reason and every prior request; checked by concept similarity on each new request; the maintainer confirms, reconsiders or disagrees; never written for "already implemented" (OUT-OF-SCOPE.md:1 to 105). | design.md "Out of Scope" is per effort (design-template.md:77 to 79); ADRs record decisions made; `rulings.md` holds build rulings (ADR 0035). Nothing records a rejected request so the next one meets it. | fx gap | Without a record, a rejected idea comes back through a different person and gets argued again. | M. No new directory: a rejected concept becomes an ADR titled "Not doing: <concept>" with Reason and Prior requests sections. fx-brainstorm §2 reads ADR titles starting "Not doing:" and surfaces a match with the upstream question ("We decided not to build this because <reason>. Still the case?"). |
 | TR4 | Verify the claim before grilling: reproduce a bug from the reporter's steps (triage SKILL.md:74). | `fx-debug` owns "feedback loop first". | equivalent | | None. |
 | TR5 | Agent brief: durable, behavioural not procedural, complete acceptance criteria, and **explicit scope boundaries**: "State what is out of scope. This prevents the agent from gold-plating or making assumptions about adjacent features." (AGENT-BRIEF.md:9 to 37, template :65 to 67) | Task has What to build and Acceptance criteria. No per-task out-of-scope line; scope creep is caught only at plan level by devils-advocate (fx-devils-advocate.md:95 to 96) and at review. | fx gap | Two failure modes in fx's own record: an implementer building the neighbour task's half, and the reverse, "No task's acceptance criteria carried the second half" (COVERAGE.md:121 to 129). A line naming which task owns the adjacent behaviour covers both. | S (in `templates.md` after C1). Optional task field: `**Not this task:** <adjacent behaviour> (task NN)`. Quality red flag: "A requirement split across tasks names the owner of each half in both tasks." |
 | TR6 | Every posted comment starts with an AI disclaimer (triage SKILL.md:13 to 17). | n/a | not applicable | Nothing is posted. | None. |
 
-### 2.4 mattpocock `wayfinder`
+### 2.4 Matt Pocock's `wayfinder`
 
 | # | Upstream says | fx says | Verdict | Why it matters | Proposed change |
 |---|---|---|---|---|---|
@@ -111,7 +111,7 @@ Sizes: S = a few lines in one file; M = several files or a gate test; L = a new 
 | W3 | (master) Resolve a ticket "as the type its `wayfinder:<type>` label names. Read the label, not just the body" (wayfinder:124); no triage label on map tickets (wayfinder:65). | n/a | adopt within W1 | Same failure locally: a session reads the question and grills when the ticket was research. | Inside W1: `**Type:**` is required and the session acts by it; decision files never carry `ready-for-agent`. |
 | W4 | (master) Write cross-references in the wiring pass "with real ids: a placeholder `#<n>` auto-links to an unrelated issue" (wayfinder:114). | n/a | not applicable locally | Files are numbered before wiring. | None. |
 
-### 2.5 mattpocock `ask-matt` (planning parts)
+### 2.5 Matt Pocock's `ask-matt` (planning parts)
 
 | # | Upstream says | fx says | Verdict | Why it matters | Proposed change |
 |---|---|---|---|---|---|
@@ -125,7 +125,7 @@ Sizes: S = a few lines in one file; M = several files or a gate test; L = a new 
 
 | # | Where | Problem | Change |
 |---|---|---|---|
-| X1 | `skills/fx-plan/COVERAGE.md` rows "4 to 5" and "16 to 18" | Claim "Audience: zero context, questionable taste: restored" and "doesn't know good test design: restored", but SKILL.md:21 to 29 dropped both and `plan-template.test.js:43` asserts "questionable taste" is absent (ADR 0043). COVERAGE row 83 to 84 and 96 also still say "test code yes", superseded by ADR 0043. | S. Mark those rows S with "ADR 0043: reader is skilled and drives tests through fx-tdd; Tests field in prose". Add a section for writing-plans v6.4.1/6.4.2 and mattpocock master deltas with the verdicts from this file. |
+| X1 | `skills/fx-plan/COVERAGE.md` rows "4 to 5" and "16 to 18" | Claim "Audience: zero context, questionable taste: restored" and "doesn't know good test design: restored", but SKILL.md:21 to 29 dropped both and `plan-template.test.js:43` asserts "questionable taste" is absent (ADR 0043). COVERAGE row 83 to 84 and 96 also still say "test code yes", superseded by ADR 0043. | S. Mark those rows S with "ADR 0043: reader is skilled and drives tests through fx-tdd; Tests field in prose". Add a section for writing-plans v6.4.1/6.4.2 and Matt Pocock's skills master deltas with the verdicts from this file. |
 | X2 | fx-plan:76 to 77 and 87 to 88 | The prefactoring sentence appears twice in §4. | S. Delete the second (part of C1). |
 
 ## 3. Ideas fx has that upstream lacks (keep them)
@@ -160,4 +160,4 @@ Sizes: S = a few lines in one file; M = several files or a gate test; L = a new 
 - v6.3.0 `writing-plans/SKILL.md` lines 61 to 171 were read through the full diff with context, not as a standalone file; unchanged lines match HEAD.
 - No fx gate or test was run; byte counts come from `wc -c`.
 - Whether `fx-implement` and `fx-review` can carry a Review Focus block without their own size changes was not measured (`fx-implement` is already 49,175 bytes).
-- Open question for the owner (TR1): advantage-backend runs two trackers (`.scratch/` from mattpocock setup and `docs/plans/` from fx).
+- Open question for the owner (TR1): advantage-backend runs two trackers (`.scratch/` from Matt Pocock's skills setup and `docs/plans/` from fx).

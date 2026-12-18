@@ -7,7 +7,7 @@ whether the calling agent's identity reaches `tool.execute.before`.
 
 Installed CLI: `opencode --version` reports **1.18.25**
 (`/home/faisal/.opencode/bin/opencode`). Source used for file citations:
-a fresh clone of `https://github.com/sst/opencode` into a `mktemp -d`
+a fresh clone of the opencode repository into a `mktemp -d`
 scratch directory, HEAD at commit `70a24697ea0028e19f22712fd63059538cb4bee7`,
 package version **1.18.31**. Same minor line as the installed CLI (1.18.x);
 the seven-patch gap between 1.18.25 and 1.18.31 did not touch any file

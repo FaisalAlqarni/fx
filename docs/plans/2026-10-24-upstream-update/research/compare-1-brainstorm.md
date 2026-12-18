@@ -1,6 +1,6 @@
 # Compare 1: brainstorm, spec and domain
 
-fx at `/development/fx` main dd99986. superpowers at v7.0.1 (2ce8aa1). mattpocock-skills at master 5beb35b. Labels on mattpocock ideas: "1.3.0", "1.3.1" or "master" (unreleased).
+fx at `/development/fx` main dd99986. superpowers at v7.0.1 (2ce8aa1). Matt Pocock's skills at master 5beb35b. Labels on Matt Pocock's skills ideas: "1.3.0", "1.3.1" or "master" (unreleased).
 
 ## 1. Files read
 
@@ -18,7 +18,7 @@ fx at `/development/fx` main dd99986. superpowers at v7.0.1 (2ce8aa1). mattpococ
 | scripts/frame-template.html | 213 | `diff` against fx: identical |
 | v6.3.0 tree listing | n/a | to find `spec-document-reviewer-prompt.md` (present at 6.3.0, now deleted) |
 
-### mattpocock-skills (master 5beb35b)
+### Matt Pocock's skills (master 5beb35b)
 
 | File | Lines |
 |---|---:|
@@ -104,7 +104,7 @@ Upstream drift since 6.3.0 is the largest in this area: rewritten in 7.0.0 and a
 | V4 | n/a | fx still labels the page "Superpowers v<fx version>" (server.cts:238) and the title "Superpowers Brainstorming" (frame-template.html:5); version read by `readSuperpowersVersion()` from fx's own package.json. | GAP (cosmetic) | The owner sees another product's name with fx's version number. | Rename the label to "fx brainstorm v<version>" and the function to `readPluginVersion`; title "fx brainstorm". COVERAGE row 122 says the template is verbatim: note the change. | S |
 | V5 | Session files under `.superpowers/brainstorm/`, `/tmp` without project dir. | Mockups in `docs/plans/<slug>/companion/`, state in `.fx/<slug>/companion/` with `.fx/.gitignore` `*`, refuses its own skill dir. | FX | Mockups travel with the plan; session keys cannot be committed. | None. | n/a |
 
-### 2.3 mattpocock grilling (1.3.0 and master)
+### 2.3 Matt Pocock's skills grilling (1.3.0 and master)
 
 | # | Upstream | fx | Verdict | Why | Change | Size |
 |---|---|---|---|---|---|---|
@@ -209,7 +209,7 @@ The owner's own repo `/development/advantage-backend` has `CONTEXT-MAP.md`, root
 | skills/fx-setup/agents/openai.yaml | 4 | Generated with the skill (description); regenerate |
 | README.md | 112 | Rename |
 | INSTALL.md | 304 | Rename |
-| skills/fx-brainstorm/COVERAGE.md | 8, 99, 100, 103, 104, 105 | Keep upstream source names as they were at 1.2.3 (`CONTEXT-FORMAT.md` is a true historical name); change fx-side wording to GLOSSARY and add one note line: "Renamed to GLOSSARY.md / GLOSSARY-MAP.md per ADR 00NN, following mattpocock 1.3.0." |
+| skills/fx-brainstorm/COVERAGE.md | 8, 99, 100, 103, 104, 105 | Keep upstream source names as they were at 1.2.3 (`CONTEXT-FORMAT.md` is a true historical name); change fx-side wording to GLOSSARY and add one note line: "Renamed to GLOSSARY.md / GLOSSARY-MAP.md per ADR 00NN, following Matt Pocock's skills 1.3.0." |
 | skills/fx-architecture/COVERAGE.md | 21, 27, 43, 101, 122 | Same treatment |
 | skills/fx-debug/COVERAGE.md | 72 | Same |
 | skills/fx-tdd/COVERAGE.md | 74 | Same |

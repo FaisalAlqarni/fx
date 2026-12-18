@@ -13,7 +13,7 @@
 - Modify: `skills/fx-brainstorm/SKILL.md` (section 2, the "Too large for one design?" paragraph gains one pointer: `` `../../references/wayfinder.md` ``, read when the pieces cannot yet be named precisely)
 
 **Interfaces:**
-- Upstream source, read only: `<SCRATCH>/upstream/mattpocock-skills/skills/engineering/wayfinder/SKILL.md`; if gone, re-clone mattpocock-skills at `5beb35b` into `<SCRATCH>/upstream`.
+- Upstream source, read only: `<SCRATCH>/upstream/matt-pocock-skills/skills/engineering/wayfinder/SKILL.md`; if gone, re-clone Matt Pocock's skills at `5beb35b` into `<SCRATCH>/upstream`.
 
 **Seam:** the text gates and the size gate.
 

@@ -2,12 +2,12 @@
 
 Sources: fresh clones read directly.
 
-- ponytail: `github.com/dietrichgebert/ponytail`, cloned to a mktemp directory, HEAD at commit e3ba2aa (full hash e3ba2aa6f1e6f0bc4d69eb09c9f0d0a93af56156 in full), dated 2026-09-14.
-- caveman: `github.com/JuliusBrussee/caveman`, cloned to a mktemp directory, HEAD at commit ae26f3a (full hash ae26f3a4775574bd49dc8bdb61c0287bbc3cd268 in full), dated 2026-09-20.
+- ponytail: its GitHub repository, cloned to a mktemp directory, HEAD at commit e3ba2aa (full hash e3ba2aa6f1e6f0bc4d69eb09c9f0d0a93af56156 in full), dated 2026-09-14.
+- caveman: its GitHub repository, cloned to a mktemp directory, HEAD at commit ae26f3a (full hash ae26f3a4775574bd49dc8bdb61c0287bbc3cd268 in full), dated 2026-09-20.
 
 All paths below are relative to each repo's own root as cloned. Local read-only installs at `/home/faisal/.claude/plugins/cache/ponytail/` and `/home/faisal/.claude/skills/caveman/` were checked but hold only a subset of files (the plugin cache copy and the skill copy respectively), not the harness-specific files the questions ask about, so the clones are the citation source throughout.
 
-## Ponytail (dietrichgebert/ponytail)
+## Ponytail
 
 ### 1. File layout per harness
 
@@ -53,7 +53,7 @@ README.md documents the OpenCode adapter as loading both: "OpenCode also auto-lo
 
 Codex is treated as a first-class target sharing the Claude Code plumbing rather than a bolted-on adapter: `.codex-plugin/plugin.json` points `"skills"` at the same `./skills/` directory Claude uses and `"hooks"` at the same `./hooks/claude-codex-hooks.json` file, and `isCodex` detection in `hooks/ponytail-runtime.js` gates on `process.env.PLUGIN_DATA`. Codex's `writeHookOutput()` branch additionally sets `systemMessage: "PONYTAIL:" + mode.toUpperCase()` alongside `hookSpecificOutput.additionalContext`, a Codex-specific field the other hosts do not receive.
 
-README.md documents the install as `codex plugin marketplace add DietrichGebert/ponytail` followed by `codex plugin add ponytail@ponytail`, then instructs the user to run `codex`, open `/hooks`, and "review and trust its two lifecycle hooks" before starting a new thread, a manual trust step Claude Code does not require. The same section notes that installing the Codex plugin also covers the Codex desktop app, which "picks up the plugin" after a restart. Commands are documented as invoked with `@` under Codex ("In Codex they're skills, invoke with `@` (`@ponytail-review`)"), unlike Claude Code's `/` slash-command convention.
+README.md documents the install as `codex plugin marketplace add <owner>/ponytail` followed by `codex plugin add ponytail@ponytail`, then instructs the user to run `codex`, open `/hooks`, and "review and trust its two lifecycle hooks" before starting a new thread, a manual trust step Claude Code does not require. The same section notes that installing the Codex plugin also covers the Codex desktop app, which "picks up the plugin" after a restart. Commands are documented as invoked with `@` under Codex ("In Codex they're skills, invoke with `@` (`@ponytail-review`)"), unlike Claude Code's `/` slash-command convention.
 
 No `agents/openai.yaml` or comparable Codex-only role file exists in ponytail; ponytail's Codex support is entirely the shared `.codex-plugin/plugin.json` plus the shared hooks file plus `AGENTS.md`.
 
@@ -88,7 +88,7 @@ GitHub's live issue tracker corroborates the same class of problem outside the c
 
 No workflow in `.github/workflows/` installs a real Codex, Cursor, or opencode binary; verification is by simulated environment plus a byte-level content check across the rule-file copies, not by running inside the real hosts.
 
-## Caveman (JuliusBrussee/caveman)
+## Caveman
 
 Caveman is a much larger repository (a compression engine, a proxy, SDKs, a browser extension, and more), but the plugin-distribution layer that answers these questions is concentrated in a small set of paths: `.claude-plugin/`, `.codex/`, `plugins/caveman/`, `src/hooks/`, `src/plugins/opencode/`, `src/rules/`, `AGENTS.md`, `GEMINI.md`, `INSTALL.md`, and `CLAUDE.md`'s own "Agent distribution" section, which is written as an internal reference table and doubles as documentation of the whole scheme.
 
@@ -103,7 +103,7 @@ Caveman is a much larger repository (a compression engine, a proxy, SDKs, a brow
 - `AGENTS.md` and `GEMINI.md` at the repo root. Note: this repo's own root `AGENTS.md` is the maintainer's internal cross-repo routing file (it names other private repos on the maintainer's machine) and is not the payload shipped to end users; the payload the installer copies is `src/rules/caveman-activate.md`, and INSTALL.md points to that file directly, quote: "For agents without hook systems, the always-on snippet lives in `INSTALL.md`'s Want it always on section, keep current with `src/rules/caveman-activate.md`."
 - `src/rules/caveman-openclaw-bootstrap.md`, a marker-fenced snippet appended into OpenClaw's `SOUL.md`.
 - A single Node installer, `bin/install.js`, backed by a `PROVIDERS` array (one entry per host, with `id`, `label`, `mech`, `detect`, and optional `profile`/`soft` fields) that is, per `CLAUDE.md`, "single source of truth, no more bash/PS1 dual-source drift." `install.sh` and `install.ps1` are documented as 30-line shims that forward to it.
-- For hosts covered by the upstream `vercel-labs/skills` tool rather than by `bin/install.js` directly (Cursor, Windsurf, Cline, Copilot, Kilo Code, Roo Code, and about twenty more), caveman does not maintain its own per-host manifest at all; it delegates to `npx skills add ... -a <profile>`.
+- For hosts covered by the upstream `skills` tool rather than by `bin/install.js` directly (Cursor, Windsurf, Cline, Copilot, Kilo Code, Roo Code, and about twenty more), caveman does not maintain its own per-host manifest at all; it delegates to `npx skills add ... -a <profile>`.
 
 ### 2. Hooks per harness
 
@@ -125,7 +125,7 @@ opencode's always-on layer is explicitly split from its dynamic layer. The plugi
 
 ### 4. Codex specifically
 
-Codex support is spread across three artifacts that do not obviously reference one another: the root `.codex/hooks.json` (the hardcoded echo hook described above), `.codex/config.toml` (`[features] hooks = true`), and the independent `plugins/caveman/.codex-plugin/plugin.json` plus its `plugins/caveman/skills/caveman/agents/openai.yaml`. `INSTALL.md`'s per-agent table lists the Codex CLI install path as `npx skills add JuliusBrussee/caveman -a codex -g`, i.e. the same upstream `vercel-labs/skills` delegation used for most of the long tail of hosts, with activation marked "Per-session: `/caveman`" rather than automatic. `CLAUDE.md`'s Agent distribution table separately claims Codex auto-activates "on macOS/Linux" via the `.codex/hooks.json` `SessionStart` hook, which is a different install path (repo-local hooks) from the `npx skills add` path INSTALL.md documents; the two are not reconciled in the text and appear to be alternative, not layered, install routes.
+Codex support is spread across three artifacts that do not obviously reference one another: the root `.codex/hooks.json` (the hardcoded echo hook described above), `.codex/config.toml` (`[features] hooks = true`), and the independent `plugins/caveman/.codex-plugin/plugin.json` plus its `plugins/caveman/skills/caveman/agents/openai.yaml`. `INSTALL.md`'s per-agent table lists the Codex CLI install path as `npx skills add caveman -a codex -g`, i.e. the same upstream `skills` delegation used for most of the long tail of hosts, with activation marked "Per-session: `/caveman`" rather than automatic. `CLAUDE.md`'s Agent distribution table separately claims Codex auto-activates "on macOS/Linux" via the `.codex/hooks.json` `SessionStart` hook, which is a different install path (repo-local hooks) from the `npx skills add` path INSTALL.md documents; the two are not reconciled in the text and appear to be alternative, not layered, install routes.
 
 Live issues corroborate that Codex integration has been an active source of regressions distinct from the other hosts: issue 1051 ("Caveman Causing codex config.toml to stop working," closed), issue 1045 ("Codex integration pack v2.2.0: base_url missing /v1, and chatgpt-auth tokens sent to platform API cause 401 missing scope api.responses.write," closed), issue 1092 ("Regression: Codex trial with ChatGPT OAuth selects /w/codex/v1 and fails api.responses.write," closed), issue 1037 ("Codex re-prompts for already-approved commands after Caveman shrink rewrite," closed), and, still open, issue 1097 ("agent-drift: codex, installed 0.155.1 exceeds pinned 0.155.0") and issue 1053 ("Codex Desktop ChatGPT Responses requests omit tools; standalone subscription compression cannot prove MCP recovery").
 
@@ -165,7 +165,7 @@ Separately, `.github/workflows/agent-conformance.yml` runs on a nightly cron sch
 | Harness detection | Centralized in one module, `hooks/ponytail-runtime.js`, keyed on environment variables (`PLUGIN_DATA`, `COPILOT_PLUGIN_DATA`, `CURSOR_VERSION`, `QODER_SESSION_ID`) with one shared output-shaping function | No shared detection module; each host (Claude, Codex, opencode) has its own hook implementation with no runtime host-sniffing |
 | Codex ruleset content | Full mode-filtered `SKILL.md` body via the same instruction builder Claude uses | A separate, hardcoded, shorter string embedded directly in `.codex/hooks.json` |
 | Always-on context size control | Deliberate: `filterSkillBodyForMode()` strips out every worked example and table row not matching the active intensity level before emitting | Not filtered by mode for Claude, Codex, or opencode; size limits are only documented for OpenClaw's SOUL.md bootstrap caps |
-| Number of harnesses with a repo-committed manifest or rule file | About twenty, all generated or checked in the repo itself | A smaller core set with dedicated files (Claude, Codex twice over, opencode, Gemini, OpenClaw, Hermes), plus roughly twenty five more delegated to the upstream `vercel-labs/skills` installer |
+| Number of harnesses with a repo-committed manifest or rule file | About twenty, all generated or checked in the repo itself | A smaller core set with dedicated files (Claude, Codex twice over, opencode, Gemini, OpenClaw, Hermes), plus roughly twenty five more delegated to the upstream `skills` installer |
 | Single source of truth enforcement | `scripts/check-rule-copies.js`, run in CI, byte-diffs every per-host rule copy against `AGENTS.md` | `bin/install.js`'s `PROVIDERS` array plus `tests/installer/agent-registry-drift.test.mjs`; no byte-level rule-file diff test was found |
 | opencode plugin runtime constraint documented in code | Not applicable (opencode is not a compiled binary target for ponytail's plugin) | Documented at length: opencode's compiled Bun binary rejects `require()` of on-disk files, worked around with a hand-rolled `new Function()` module evaluator |
 | Explicit "we do not do X here" documentation | README.md per-host sections state the limitation directly (Grok hooks, Cursor subagents, Gemini's own hooks.json path) | `CLAUDE.md`'s Agent distribution table marks each host's auto-activation as Yes or No; `INSTALL.md` names "soft probe" hosts explicitly |

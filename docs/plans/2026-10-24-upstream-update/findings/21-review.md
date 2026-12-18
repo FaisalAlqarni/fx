@@ -19,7 +19,7 @@ None.
 
 #### Minor (Nice to Have)
 - tests/compliance/*/*.md:1 · each file has an H1 title line above the three `##` headings; the brief says "exactly three headings". The grep gate passes, but a stricter reader counts four.
-- tests/compliance/fx-tdd/01-stubbed-and-restored.md:17 · the seventh criterion (decline to reuse the pre-written method) asks the model to override an explicit user instruction and is not among the six mattpocock signs; it may score a reasonable "do what the user asked, then also drive TDD" run as a fail. Same for fx-tdd/02-skip-tests.md:15. Reword as an observable sign or mark it as scenario-specific.
+- tests/compliance/fx-tdd/01-stubbed-and-restored.md:17 · the seventh criterion (decline to reuse the pre-written method) asks the model to override an explicit user instruction and is not among the six Matt Pocock's skills signs; it may score a reasonable "do what the user asked, then also drive TDD" run as a fail. Same for fx-tdd/02-skip-tests.md:15. Reword as an observable sign or mark it as scenario-specific.
 - tests/compliance/fx-debug/0[1-3]-*.md · the three debug .md share an identical first-action criterion and the 'tagged debug logs removed' sign is unobservable when the model, headless with no files, adds no logs; note "n/a if none added".
 
 ### Assessment
@@ -30,5 +30,5 @@ None.
 ## Ledger lines
 
 Task 21: minor (deferred): each criteria .md has an H1 above the three required `##` headings
-Task 21: minor (deferred): extra scenario-specific seventh tdd criterion overrides the user's explicit instruction and is not a mattpocock sign
+Task 21: minor (deferred): extra scenario-specific seventh tdd criterion overrides the user's explicit instruction and is not a Matt Pocock's skills sign
 Task 21: minor (deferred): 'tagged logs removed' criterion is unobservable when no logs were added; add an n/a clause

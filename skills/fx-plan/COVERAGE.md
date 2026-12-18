@@ -2,7 +2,7 @@
 
 Sources:
 - `soe:writing-plans` (your fork): claims 1 to 127
-- `mattpocock:to-tasks` @ 1.2.3: claims 128 to 194
+- Matt Pocock's `to-tasks` @ 1.2.3: claims 128 to 194
 - `soe:adversarial-review` (your fork): claims 195 to 267
 
 Verdicts: **K** kept inline · **A** kept in `agents/fx-devils-advocate.md` ·
@@ -51,7 +51,7 @@ A claim with no verdict is a build error.
 | 111 to 118 | K | Self-review: yours not a subagent's; spec coverage; placeholder scan; type consistency + the `clearLayers` example; fix inline; add a task for any uncovered requirement |
 | 119 to 127 | S | Execution-handoff choice (subagent-driven vs inline) → one path, `fx-implement`. `executing-plans` is absorbed and subagents are always available |
 
-## mattpocock:to-tasks (128 to 194)
+## Matt Pocock's `to-tasks` (128 to 194)
 
 | Claims | Verdict | Note |
 |---|---|---|

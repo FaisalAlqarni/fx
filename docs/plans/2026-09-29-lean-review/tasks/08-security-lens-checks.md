@@ -4,7 +4,7 @@
 **Blocked by:** 03
 **Phase:** Polish
 
-**What to build:** `fx-lens-security` hunts eight more data-isolation and session defects on any diff, and two that need a whole feature in view only in a branch review. The items come from `cloudflare/security-audit-skill` (MIT), taken as content only: no workflow, sandbox or report schema.
+**What to build:** `fx-lens-security` hunts eight more data-isolation and session defects on any diff, and two that need a whole feature in view only in a branch review. The items come from `security-audit-skill` (MIT), taken as content only: no workflow, sandbox or report schema.
 
 **Files:**
 - Modify: `agents/fx-lens-security.md`
