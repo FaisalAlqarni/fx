@@ -8,7 +8,8 @@
     "moduleResolution": "bundler",
     "target": "ES2022",
     "lib": ["ES2023"],
-    "types": ["node"]
+    "types": ["node"],
+    "skipLibCheck": true
   },
   "include": ["src"],
   "exclude": ["src/skills/fx-brainstorm/scripts/helper.ts", "src/references/visual/fx-map-1.ts", "src/references/visual/fx-map-2.ts", "src/references/visual/fx-flow-2.ts"]
