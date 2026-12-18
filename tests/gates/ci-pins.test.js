@@ -43,6 +43,7 @@ assert.match(
   /^\s*run:\s*bash tests\/conformance\/run\.sh \$\{\{\s*matrix\.harness\s*\}\} --free\s*$/m,
   "each entry runs its free rows"
 );
+const OC2_RELEASE = /^curl -fsSL https:\/\/github\.com\/anomalyco\/opencode\/releases\/(?:download\/v([0-9][0-9.]*)|latest\/download)\/opencode-linux-x64\.tar\.gz \| sudo tar -xz -C \/usr\/local\/bin opencode$/;
 const entries = [];
 for (const l of lines) {
   const h = l.match(/^\s*-\s*harness:\s*([a-z0-9-]+)\s*$/);
@@ -50,12 +51,19 @@ for (const l of lines) {
     entries.push({ harness: h[1], install: null });
     continue;
   }
-  const i = l.match(/^\s*install:\s*npm install -g (\S+)\s*$/);
   const last = entries[entries.length - 1];
-  if (i && i[1] !== void 0 && last !== void 0 && last.install === null) last.install = i[1];
+  if (last === void 0 || last.install !== null) continue;
+  const i = l.match(/^\s*install:\s*npm install -g (\S+)\s*$/);
+  if (i && i[1] !== void 0) {
+    last.install = i[1];
+    continue;
+  }
+  const r = l.match(/^\s*install:\s*(.+?)\s*$/);
+  const rel = r && r[1] !== void 0 ? OC2_RELEASE.exec(r[1]) : null;
+  if (rel) last.install = `opencode-release@${rel[1] ?? "latest"}`;
 }
-const PKG = { "claude-code": "@anthropic-ai/claude-code", codex: "@openai/codex", opencode: "opencode-ai", "opencode-v2": "opencode-ai" };
-const FLOOR = { "claude-code": "2.1.278", codex: "0.155.1", opencode: "1.18.25", "opencode-v2": "2.0.18" };
+const PKG = { "claude-code": "@anthropic-ai/claude-code", codex: "@openai/codex", opencode: "opencode-ai", "opencode-v2": "opencode-release" };
+const FLOOR = { "claude-code": "2.1.278", codex: "0.155.1", opencode: "1.18.25", "opencode-v2": "2.2.0" };
 const LATEST = { "claude-code": "latest", codex: "latest", opencode: "1", "opencode-v2": "latest" };
 for (const h of import_preamble.HARNESSES) {
   assert.ok(PKG[h] && FLOOR[h], `a package and a floor are defined for ${h}`);
