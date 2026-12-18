@@ -5,6 +5,7 @@ Sources:
 - `superpowers:requesting-code-review` @ 6.3.0: claims 67 to 98
   (+ its `code-reviewer.md` template, read in full)
 - `superpowers:receiving-code-review` @ 6.3.0: claims 99 to 183
+- code-review-skills v1.0.0 (2026-12-17): three reviewer rules, in `reviewer-prompt.md`
 - Killed without absorption: `ecc:code-review` (289 ln), `ecc:orch-review`
 
 Verdicts: **K** kept inline · **F** kept in `../../references/vocab/fowler-smells.md`
@@ -80,7 +81,7 @@ A claim with no verdict is a build error.
 | Critical Rules: 5 DOs and 5 DON'Ts | P |
 | Example Output | D: illustrative; every rule it demonstrates is stated normatively. Reinstate if the format proves unclear |
 |: | **Added:** `[MODEL]` required (standard tier by default, most capable only with a stated reason) · Global Constraints block · carried deferred/parked findings for triage · tautological-assertion check · nothing-leaves-the-machine |
-|: | **Added from superpowers 7.1.0 (2026-12-17):** a repo rule violation is Critical or Important; a pre-existing defect is checked against the baseline and not charged to this change; an open question carries no invented premise |
+|: | **Added from code-review-skills v1.0.0 (2026-12-17):** a repo rule violation is Critical or Important; a pre-existing defect is checked against the baseline and not charged to this change; an open question carries no invented premise |
 
 ## superpowers:receiving-code-review (99 to 183)
 
