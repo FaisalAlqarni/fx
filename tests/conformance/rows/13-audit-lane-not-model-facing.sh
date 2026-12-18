@@ -47,8 +47,9 @@ case "$HARNESS" in
     # The real 2.x binary. skill.list is unfiltered (probe 7), so hiding is
     # proved where v2 applies it: the skill rules on the agents. Two checks.
     # (1) Every agent `opencode debug agents` lists, the built-ins and fx's
-    # own, carries a skill deny for each of the nine lanes and for nothing
-    # else. (2) The skill list the built-in `build` agent sees, meaning
+    # own, carries a skill deny for each of the nine lanes and no rule for
+    # any other fx skill; rules opencode puts on its own skills are not fx's.
+    # (2) The skill list the built-in `build` agent sees, meaning
     # skill.list minus what build's rules deny, holds none of the nine. On the
     # plugin route skill.list holds all 23, so (2) has something to hide; on
     # the installer route the lanes are never linked and (2) holds trivially.
@@ -58,7 +59,7 @@ case "$HARNESS" in
     oc2_setup
     oc2_wait skill.list 'd.some((s) => s.name === "fx-tdd")'
     oc2_agents
-    F="$OC2_LAST" AGENTS="$OC2_ROOT/agents.json" ROUTE="$OC2_ROUTE" node -e '
+    F="$OC2_LAST" AGENTS="$OC2_ROOT/agents.json" ROUTE="$OC2_ROUTE" FXDIR="$FX" node -e '
       const fs = require("fs");
       const HIDDEN = ["fx-audit", "fx-critique", "fx-grill", "fx-handoff", "fx-pr", "fx-retro", "fx-setup", "fx-system-flow", "fx-what"];
       const effect = (rules, resource) => {
@@ -67,11 +68,14 @@ case "$HARNESS" in
         return e;
       };
       const agents = JSON.parse(fs.readFileSync(process.env.AGENTS, "utf8"));
+      // Only rules on the skills fx ships belong to fx: opencode 2.2 and later
+      // give their built-in agents rules of their own (build denies browser).
+      const FX_SKILLS = fs.readdirSync(process.env.FXDIR + "/skills");
       for (const a of agents) {
         for (const n of HIDDEN) if (effect(a.permissions, n) !== "deny") {
           console.error("opencode-v2: agent " + a.id + " does not deny skill " + n); process.exit(1); }
-        for (const r of a.permissions) if (r.action === "skill" && !HIDDEN.includes(r.resource)) {
-          console.error("opencode-v2: agent " + a.id + " has a skill rule for " + r.resource + ", which is not a user-invoked lane"); process.exit(1); }
+        for (const r of a.permissions) if (r.action === "skill" && FX_SKILLS.includes(r.resource) && !HIDDEN.includes(r.resource)) {
+          console.error("opencode-v2: agent " + a.id + " has a skill rule for fx skill " + r.resource + ", which is not a user-invoked lane"); process.exit(1); }
       }
       const build = agents.find(a => a.id === "build");
       const listed = JSON.parse(fs.readFileSync(process.env.F, "utf8")).map(s => s.name);
